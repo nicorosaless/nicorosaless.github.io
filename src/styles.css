@@ -499,6 +499,67 @@ p {
     color: var(--color-fg-48);
 }
 
+/* ── Math (KaTeX, rendered at build time) ──────────────────── */
+.prose .katex {
+    font-size: 1.05em;
+    color: var(--color-fg);
+}
+
+.prose .katex-display {
+    margin: 28px 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 4px 0;
+}
+
+/* ── Audio (![[clip.mp3|label]]) ───────────────────────────── */
+.prose .audio {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    margin: 10px 0;
+}
+
+.prose .audio__label {
+    flex: 1 1 180px;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-fg);
+}
+
+.prose .audio audio {
+    flex: 1 1 280px;
+    max-width: 100%;
+    height: 36px;
+}
+
+/* ── Footnotes ([^1]) ──────────────────────────────────────── */
+.prose .footnote-ref a {
+    margin-left: 1px;
+    font-size: 12px;
+    border: 0;
+    color: var(--color-accent-text);
+}
+
+.prose .footnotes-sep {
+    margin: 48px 0 16px;
+}
+
+.prose .footnotes {
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--color-fg-48);
+}
+
+.prose .footnotes-list {
+    padding-left: 20px;
+}
+
+.prose .footnote-backref {
+    border: 0;
+}
+
 /* ── Callouts (Obsidian > [!type]) ─────────────────────────── */
 .prose .callout {
     padding: 14px 16px;

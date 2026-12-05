@@ -1,8 +1,11 @@
 // Markdown (Obsidian flavour) → HTML for blog posts.
+import { existsSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
-import { join, basename } from "node:path";
+import { join, basename, extname } from "node:path";
 import matter from "gray-matter";
 import MarkdownIt from "markdown-it";
+import markdownItFootnote from "markdown-it-footnote";
+import markdownItKatexModule from "@vscode/markdown-it-katex";
 import { createHighlighter, createCssVariablesTheme } from "shiki";
 import {
   transformerMetaHighlight,
@@ -13,8 +16,11 @@ import {
 import { renderChart } from "./charts.js";
 
 export const POSTS_DIR = "content/posts";
+export const MEDIA_DIR = "public/posts-media";
 export const MEDIA_URL = "/posts-media/";
 const LANGS = ["es", "en"];
+const AUDIO_EXT = new Set([".mp3", ".m4a", ".aac", ".wav", ".ogg", ".oga", ".opus", ".flac", ".webm"]);
+const markdownItKatex = markdownItKatexModule.default ?? markdownItKatexModule;
 
 const theme = createCssVariablesTheme({ name: "blog-code", variablePrefix: "--code-", fontStyle: true });
 const CODE_LANGS = [
@@ -34,19 +40,32 @@ export const slugify = (s) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
-const mediaUrl = (file) => MEDIA_URL + encodeURIComponent(basename(file.trim()));
+// Local media lives in public/posts-media/ and is referenced by file name only.
+// A missing file fails the build instead of shipping a broken link.
+const mediaUrl = (file) => {
+  const name = basename(file.trim());
+  if (!existsSync(join(MEDIA_DIR, name))) throw new Error(`media file not found: ${MEDIA_DIR}/${name}`);
+  return MEDIA_URL + encodeURIComponent(name);
+};
+const isAudio = (file) => AUDIO_EXT.has(extname(file.trim().split(/[?#]/)[0]).toLowerCase());
 
-// Obsidian-only syntax that markdown-it doesn't know. Code spans and fences are left untouched.
+// Inline <audio> player. A <span> so it stays valid inside a paragraph; consecutive players stack.
+const audioPlayer = (src, label) =>
+  `<span class="audio">${label ? `<span class="audio__label">${escapeHtml(label)}</span>` : ""}<audio controls preload="none" src="${escapeHtml(src)}"></audio></span>`;
+
+// Obsidian-only syntax that markdown-it doesn't know. Code spans, fences and math are left untouched.
 function preprocess(src, resolveLink) {
   return src
-    .split(/(```[\s\S]*?```|`[^`\n]+`)/g)
+    .split(/(```[\s\S]*?```|`[^`\n]+`|\$\$[\s\S]+?\$\$|\$[^\s$](?:[^$\n]*[^\s$\\])?\$)/g)
     .map((chunk, i) => {
       if (i % 2) return chunk;
       return chunk
         .replace(/%%[\s\S]*?%%/g, "")
-        .replace(/!\[\[([^\]|]+)(?:\|(\d+)(?:x(\d+))?)?\]\]/g, (_, file, w) =>
-          `<img src="${mediaUrl(file)}" alt=""${w ? ` width="${w}"` : ""} loading="lazy">`,
-        )
+        .replace(/!\[\[([^\]|]+)(?:\|([^\]]*))?\]\]/g, (_, file, opt = "") => {
+          if (isAudio(file)) return audioPlayer(mediaUrl(file), opt.trim());
+          const w = opt.match(/^(\d+)(?:x\d+)?$/)?.[1];
+          return `<img src="${mediaUrl(file)}" alt=""${w ? ` width="${w}"` : ""} loading="lazy">`;
+        })
         .replace(/\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]+))?\]\]/g, (_, target, label) => {
           const href = resolveLink(target.trim());
           const text = escapeHtml(label ?? target.trim());
@@ -83,6 +102,10 @@ function calloutPlugin(md) {
 function createMarkdown(highlighter) {
   const md = new MarkdownIt({ html: true, linkify: true, typographer: true });
   md.use(calloutPlugin);
+  // $…$ inline and $$…$$ display, rendered to HTML + MathML at build time. Bad LaTeX fails the build
+  // (see renderChecked: the plugin swallows KaTeX errors into a .katex-error element).
+  md.use(markdownItKatex, { throwOnError: false, output: "htmlAndMathml" });
+  md.use(markdownItFootnote);
 
   md.renderer.rules.fence = (tokens, idx) => {
     const token = tokens[idx];
@@ -128,11 +151,15 @@ function createMarkdown(highlighter) {
     });
   });
 
+  // ![alt](file) for images; the same syntax with an audio file gives a player labelled with the alt text.
   const defaultImage = md.renderer.rules.image;
   md.renderer.rules.image = (tokens, idx, opts, env, self) => {
-    const src = tokens[idx].attrGet("src");
-    if (src && !/^(https?:|\/|data:)/.test(src)) tokens[idx].attrSet("src", mediaUrl(decodeURIComponent(src)));
-    tokens[idx].attrSet("loading", "lazy");
+    const token = tokens[idx];
+    let src = token.attrGet("src");
+    if (src && !/^(https?:|\/|data:)/.test(src)) src = mediaUrl(decodeURIComponent(src));
+    if (src && isAudio(src)) return audioPlayer(src, self.renderInlineAsText(token.children ?? [], opts, env));
+    token.attrSet("src", src);
+    token.attrSet("loading", "lazy");
     return defaultImage(tokens, idx, opts, env, self);
   };
 
@@ -146,6 +173,13 @@ function createMarkdown(highlighter) {
   };
 
   return md;
+}
+
+function renderChecked(md, src, resolveLink) {
+  const html = md.render(preprocess(src, resolveLink));
+  const bad = html.match(/class="[^"]*katex-error[^"]*"[^>]*title="([^"]*)"/);
+  if (bad) throw new Error(`KaTeX could not parse: ${bad[1].replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&amp;/g, "&")}`);
+  return html;
 }
 
 function toDateString(value) {
@@ -189,9 +223,19 @@ export async function loadPosts({ includeDrafts = false } = {}) {
     if (r.data.draft && !includeDrafts) continue;
     if (!r.data.title) throw new Error(`${r.file}: frontmatter needs a \`title\``);
     if (!r.data.date) throw new Error(`${r.file}: frontmatter needs a \`date\` (YYYY-MM-DD)`);
+    if (!r.data.draft && !r.data.description) {
+      throw new Error(`${r.file}: frontmatter needs a \`description\` (one sentence, used for search results and link previews)`);
+    }
     const slug = slugByBase.get(r.baseName);
     const words = r.content.split(/\s+/).filter(Boolean).length;
-    const html = md.render(preprocess(r.content, resolveLink));
+    let html;
+    let image = "";
+    try {
+      html = renderChecked(md, r.content, resolveLink);
+      if (r.data.image) image = mediaUrl(String(r.data.image));
+    } catch (err) {
+      throw new Error(`${r.file}: ${err.message}`);
+    }
     const post = bySlug.get(slug) ?? { slug, date: toDateString(r.data.date), translations: {} };
     post.translations[r.lang] = {
       title: String(r.data.title),
@@ -199,6 +243,7 @@ export async function loadPosts({ includeDrafts = false } = {}) {
       date: toDateString(r.data.date),
       draft: Boolean(r.data.draft),
       minutes: Math.max(1, Math.round(words / 220)),
+      image,
       html,
     };
     if (!r.file.match(/\.(es|en)\.md$/)) post.date = toDateString(r.data.date);
@@ -206,4 +251,9 @@ export async function loadPosts({ includeDrafts = false } = {}) {
   }
 
   return [...bySlug.values()].sort((a, b) => b.date.localeCompare(a.date));
+}
+
+// One-off render of a Markdown string with the same pipeline as posts (wikilinks unresolved).
+export async function renderMarkdown(src) {
+  return renderChecked(createMarkdown(await getHighlighter()), src, () => null);
 }

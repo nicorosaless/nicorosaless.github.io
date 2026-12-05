@@ -1,12 +1,26 @@
 ---
 title: "Guía de estilo del blog"
 date: 2026-11-09
-description: "Todo lo que se puede escribir en un post: código, gráficas, callouts e imágenes."
+description: "Todo lo que se puede escribir en un post: código, fórmulas, audio, notas al pie, gráficas, callouts e imágenes."
 lang: es
 draft: true
 ---
 
-Este post es `draft: true`: solo se ve en `npm run dev`, nunca en producción. Úsalo como chuleta. Puedes enlazar otros posts con wikilinks, como [[maps|el post de MAPS]], ==resaltar texto== y dejar %%comentarios que no se publican%%.
+Este post es `draft: true`: solo se ve en `npm run dev`, nunca en producción. Úsalo como chuleta y como prueba del pipeline (`npm test` lo renderiza entero). Puedes enlazar otros posts con wikilinks, como [[maps|el post de MAPS]], ==resaltar texto== y dejar %%comentarios que no se publican%%.
+
+## Fórmulas
+
+KaTeX, con la misma sintaxis que Obsidian. En línea: el factor de tiempo real es $\mathrm{RTF} = t_{\text{síntesis}} / t_{\text{audio}}$ y la recompensa vale $r = 0{,}6\,h + 0{,}4\,s$. Un `$` suelto, como en «cuesta 5 $», no abre una fórmula.
+
+En bloque:
+
+$$
+\text{pass}^k = \frac{\binom{c}{k}}{\binom{n}{k}}
+\qquad
+\text{MFU} = \frac{\text{FLOPs por token} \times \text{tok/s}}{\text{pico}}
+$$
+
+Una fórmula mal escrita rompe el build con el error de KaTeX, así que nunca se publica a medias.
 
 ## Código
 
@@ -32,13 +46,27 @@ export function score(a: number, b: number) {
 const cache = new Map<string, number>() // [!code highlight]
 ```
 
-```bash
-npm run publish
-```
+## Audio
+
+Un reproductor por línea. Sirve el embed de Obsidian con etiqueta tras la barra, o la sintaxis de imagen de Markdown con un fichero de audio:
+
+![[tono-440.mp3|Sistema A · la 440 Hz]]
+![Sistema B · mi 660 Hz](tono-660.mp3)
+
+Los ficheros van en `public/posts-media/`. Si falta uno, el build falla.
+
+## Notas al pie
+
+Cada cifra lleva su fuente[^fuente]. Las notas se numeran solas y se juntan al final del post[^dos].
+
+[^fuente]: Por ejemplo, el commit, el fichero o el job de donde sale el número.
+[^dos]: Una nota puede llevar `código` y [enlaces](https://github.com/nicorosaless).
 
 ## Gráficas
 
 Una gráfica es un bloque `chart` con YAML. Colores, tipografía y modo claro/oscuro salen del sistema de diseño de la web.
+
+Líneas con barras de error (`error` admite un número para ±, o `[lo, hi]`):
 
 ```chart
 type: line
@@ -47,11 +75,14 @@ x: [1, 2, 3, 4, 5, 6, 7, 8]
 series:
   - name: baseline
     data: [2.31, 1.92, 1.71, 1.60, 1.55, 1.52, 1.51, 1.50]
+    error: [0.05, 0.04, 0.04, 0.03, 0.03, 0.03, 0.02, 0.02]
   - name: con warmup
     data: [2.20, 1.70, 1.48, 1.37, 1.31, 1.28, 1.26, 1.25]
 x_label: época
 y_label: loss
 ```
+
+Barras verticales:
 
 ```chart
 type: bar
@@ -61,8 +92,54 @@ series:
   - name: fp16
     data: [1450, 3100, 5200]
   - name: fp8
-    data: [0, 4800, 8900]
-caption: Batch 32, secuencia 2k.
+    data: [null, 4800, 8900]
+caption: Batch 32, secuencia 2k. Datos de ejemplo.
+```
+
+Barras horizontales con intervalo, línea de referencia y valores impresos:
+
+```chart
+type: hbar
+title: Acierto por pares frente a la escucha humana
+x: [Juez A, Juez B, Juez C, Control]
+data: [0.42, 0.47, 0.51, 0.61]
+error: [[0.32, 0.52], [0.37, 0.57], [0.41, 0.61], [0.51, 0.70]]
+ref_line: { value: 0.5, label: azar }
+x_min: 0
+x_max: 1
+show_values: true
+caption: Datos de ejemplo.
+```
+
+Escala logarítmica (`x_log` en `hbar` y `scatter`, `y_log` en `line`, `bar` y `scatter`):
+
+```chart
+type: hbar
+title: Factor de tiempo real con 1 hilo (menos es mejor)
+x: [Modelo pequeño, Modelo mediano, Modelo grande, Modelo en fp32]
+data: [0.076, 0.24, 0.59, 2.7]
+x_log: true
+ref_line: { value: 1, label: tiempo real }
+show_values: true
+caption: Datos de ejemplo.
+```
+
+Dispersión con etiquetas por punto, una serie unida por líneas y ejes log:
+
+```chart
+type: scatter
+title: Rendimiento frente a intensidad aritmética
+x_log: true
+y_log: true
+series:
+  - name: kernels
+    data: [[0.5, 120, "norm"], [8, 650, "attn"], [200, 900, "matmul"]]
+  - name: techo
+    line: true
+    data: [[0.1, 33], [30, 989], [1000, 989]]
+x_label: FLOP/byte
+y_label: TFLOP/s
+caption: Datos de ejemplo.
 ```
 
 ## Callouts
@@ -75,7 +152,7 @@ caption: Batch 32, secuencia 2k.
 
 ## Imágenes
 
-Pega imágenes en Obsidian con normalidad (`![[captura.png]]`); `npm run sync` las encuentra en el vault y las copia a la web.
+Pon la imagen en `public/posts-media/` y enlázala por nombre (`![[captura.png]]` o `![texto](captura.png)`). Con `npm run sync`, las imágenes pegadas en Obsidian se copian solas.
 
 | modelo | params | MMLU |
 | --- | ---: | ---: |

@@ -1,10 +1,13 @@
 #!/usr/bin/env node
-// Mirrors the Obsidian blog folder into content/posts and its embedded media into public/posts-media.
+// Optional: copies the Obsidian blog folder into content/posts and its embedded media into
+// public/posts-media. Writing the .md straight into content/posts works just as well (see README).
 //   npm run sync              copy only
 //   npm run publish           copy, commit and push (GitHub Actions deploys)
 // Override the source folder with BLOG_VAULT_DIR=/path/to/folder.
+// It only adds and overwrites: posts and media that exist only in the repo are kept, so delete a
+// post by removing its file from content/posts.
 import { execFileSync } from "node:child_process";
-import { copyFile, mkdir, readdir, readFile, rm, stat } from "node:fs/promises";
+import { copyFile, mkdir, readdir, readFile, stat } from "node:fs/promises";
 import { basename, dirname, join, resolve } from "node:path";
 import { homedir } from "node:os";
 
@@ -60,14 +63,14 @@ async function main() {
     }
   }
 
-  await rm(POSTS_OUT, { recursive: true, force: true });
-  await rm(MEDIA_OUT, { recursive: true, force: true });
   await mkdir(POSTS_OUT, { recursive: true });
   await mkdir(MEDIA_OUT, { recursive: true });
   for (const name of postFiles) await copyFile(join(BLOG_DIR, name), join(POSTS_OUT, name));
   for (const file of media) await copyFile(file, join(MEDIA_OUT, basename(file)));
 
   console.log(`Synced ${postFiles.length} post file(s) and ${media.size} media file(s) from ${BLOG_DIR}`);
+  const repoOnly = (await readdir(POSTS_OUT)).filter((n) => isPost(n) && !postFiles.includes(n));
+  if (repoOnly.length) console.log(`Kept (only in the repo): ${repoOnly.join(", ")}`);
   if (missing.length) {
     console.error(`Missing embeds:\n  ${missing.join("\n  ")}`);
     process.exit(1);

@@ -14,23 +14,27 @@ const t = { copyCode: "Copy", copied: "Copied" };
 const postUrl = (slug) => `${HOME_URL}${slug}/`;
 const trim = (path) => path.replace(/\/+$/, "");
 
-function getCurrentRoute() {
-  const path = trim(window.location.pathname);
+// Pure, so the prerender (no window) and the browser share it.
+export function routeFor(pathname, hash = "") {
+  const path = trim(pathname);
   if (path === trim(BLOG_URL)) return { page: "blog" };
   const post = posts.find((p) => path === trim(postUrl(p.slug)));
   if (post) return { page: "post", post };
-  const hash = window.location.hash || "#home";
   if (hash === "#solespace") return { page: "solespace" };
   const legacy = posts.find((p) => hash === `#${p.slug}`);
-  if (legacy) {
-    // Old links to /#slug land on the post's own path.
-    window.history.replaceState(null, "", postUrl(legacy.slug));
-    return { page: "post", post: legacy };
-  }
+  if (legacy) return { page: "post", post: legacy, legacy: true };
   return { page: "home" };
 }
 
+function getCurrentRoute() {
+  const route = routeFor(window.location.pathname, window.location.hash);
+  // Old links to /#slug land on the post's own path.
+  if (route.legacy) window.history.replaceState(null, "", postUrl(route.post.slug));
+  return route;
+}
+
 function readTheme() {
+  if (typeof window === "undefined") return "dark";
   try {
     const v = localStorage.getItem(THEME_KEY);
     if (v === "light" || v === "dark") return v;
@@ -253,8 +257,9 @@ function Post({ post }) {
   );
 }
 
-export default function App() {
-  const [route, setRoute] = useState(getCurrentRoute);
+// `path` is set only by the prerender; in the browser the route comes from the URL.
+export default function App({ path }) {
+  const [route, setRoute] = useState(() => (path != null ? routeFor(path) : getCurrentRoute()));
   const [theme, toggleTheme] = useTheme();
 
   useEffect(() => {
