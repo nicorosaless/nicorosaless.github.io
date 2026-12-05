@@ -97,6 +97,31 @@ test("bad specs fail loudly with a readable message", () => {
   assert.throws(() => renderChart("type: line\ndata: [1]\nref_line: { label: x }"), /ref_line is a number/);
 });
 
+test("a reference line on an axis the chart does not have fails instead of drawing NaN", () => {
+  assert.throws(() => renderChart("type: line\ndata: [1, 2]\nref_line: { x: 1 }"), /line charts take ref_line \{ y \}/);
+  assert.throws(() => renderChart("type: bar\ndata: [1, 2]\nref_line: { x: 1, label: a }"), /bar charts take ref_line \{ y \}/);
+  assert.throws(() => renderChart("type: hbar\ndata: [1, 2]\nref_line: { y: 1 }"), /hbar charts take ref_line \{ x \}/);
+  assert.throws(() => renderChart("type: scatter\ndata: [[1, 2]]\nref_line: { x: 1, y: 2 }"), /one of x, y or value/);
+  // value means "the value axis": y for line, bar and scatter, x for hbar.
+  for (const spec of [
+    "type: line\ndata: [1, 2]\nref_line: { y: 1.5 }",
+    "type: bar\ndata: [1, 2]\nref_line: 1.5",
+    "type: hbar\ndata: [1, 2]\nref_line: { x: 1.5 }",
+    "type: scatter\ndata: [[1, 2], [2, 3]]\nref_line: [{ x: 1.5 }, { value: 2.5 }]",
+  ]) {
+    assert.doesNotMatch(renderChart(spec), /NaN/, spec);
+  }
+});
+
+test("axis ranges must be numbers, in order, and on an axis that has values", () => {
+  assert.throws(() => renderChart("type: line\ndata: [1, 2]\ny_min: low"), /y_min must be a number/);
+  assert.throws(() => renderChart("type: scatter\ndata: [[1, 2]]\nx_min: 5\nx_max: 1"), /x_min must be below x_max/);
+  assert.throws(() => renderChart("type: bar\ndata: [1, 2]\nx_min: 0"), /bar charts have no numeric x axis/);
+  assert.throws(() => renderChart("type: hbar\ndata: [1, 2]\ny_max: 3"), /hbar charts have no numeric y axis/);
+  assert.throws(() => renderChart("type: hbar\nx_log: true\ndata: [1, 2]\nx_min: 0"), /x_min must be > 0 on a log axis/);
+  assert.doesNotMatch(renderChart("type: line\ndata: [1, 2]\ny_min: 0\ny_max: 3"), /NaN/);
+});
+
 test("labels are escaped", () => {
   const html = renderChart('type: bar\nx: ["<script>"]\ndata: [1]\ntitle: "a & b"');
   assert.doesNotMatch(html, /<script>/);

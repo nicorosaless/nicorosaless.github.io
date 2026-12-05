@@ -12,7 +12,8 @@
 //     line   scatter only: join the points with a line
 //   y_min, y_max, x_min, x_max                            fix the value range
 //   y_log: true  (line, bar, scatter)   x_log: true  (hbar, scatter)
-//   ref_line: 0.5 | { y: 0.5, label: chance } | { x: 1 } | [ … ]   dashed reference line(s)
+//   ref_line: 0.5 | { y: 0.5, label: chance } | { x: 1 } | [ … ]   dashed reference line(s); a plain
+//            number or `value` sits on the value axis (y, or x for hbar); x needs hbar or scatter
 //   show_values: true                                     hbar: print each value after its bar
 import YAML from "yaml";
 
@@ -122,10 +123,30 @@ function normalize(spec) {
   const n = Math.max(...series.map((s) => s.data.length));
   const x = spec.x ?? Array.from({ length: n }, (_, i) => i + 1);
   if (type !== "scatter" && x.length < n) throw new Error("chart: `x` has fewer labels than data points");
-  const refs = (spec.ref_line == null ? [] : [].concat(spec.ref_line)).map((r) => (isNum(r) ? { value: r } : r));
-  for (const r of refs) {
-    if (!r || ![r.x, r.y, r.value].some(isNum)) throw new Error("chart: ref_line is a number or { x | y | value: number, label }");
+  // Numeric axes per type: line and bar plot values up y, hbar along x, scatter on both.
+  const axes = type === "scatter" ? ["x", "y"] : type === "hbar" ? ["x"] : ["y"];
+  const valueAxis = type === "hbar" ? "x" : "y";
+  for (const axis of ["x", "y"]) {
+    const [kMin, kMax] = [`${axis}_min`, `${axis}_max`];
+    for (const k of [kMin, kMax]) {
+      if (spec[k] == null) continue;
+      if (!axes.includes(axis)) throw new Error(`chart: ${type} charts have no numeric ${axis} axis, so ${k} does not apply`);
+      if (!isNum(spec[k])) throw new Error(`chart: ${k} must be a number, got ${JSON.stringify(spec[k])}`);
+      if (spec[`${axis}_log`] && spec[k] <= 0) throw new Error(`chart: ${k} must be > 0 on a log axis`);
+    }
+    if (isNum(spec[kMin]) && isNum(spec[kMax]) && spec[kMin] >= spec[kMax]) throw new Error(`chart: ${kMin} must be below ${kMax}`);
   }
+
+  // Each reference line ends up as { x } or { y } on an axis the chart has; `value` means the value axis.
+  const refs = (spec.ref_line == null ? [] : [].concat(spec.ref_line)).map((r) => {
+    if (isNum(r)) r = { value: r };
+    if (!r || ![r.x, r.y, r.value].some(isNum)) throw new Error("chart: ref_line is a number or { x | y | value: number, label }");
+    const keys = ["x", "y", "value"].filter((k) => r[k] != null);
+    if (keys.length !== 1 || !isNum(r[keys[0]])) throw new Error("chart: each ref_line takes one of x, y or value, as a number");
+    const axis = keys[0] === "value" ? valueAxis : keys[0];
+    if (!axes.includes(axis)) throw new Error(`chart: ${type} charts take ref_line { ${valueAxis} } or a plain number, not { ${axis} }`);
+    return { [axis]: r[keys[0]], label: r.label };
+  });
   return { ...spec, type, series, x, refs };
 }
 
@@ -146,13 +167,13 @@ function xAxis(parts, xs, y0, y1) {
 }
 
 function refH(parts, r, ys, x0, x1) {
-  const y = f1(ys.map(r.y ?? r.value));
+  const y = f1(ys.map(r.y));
   parts.push(`<line class="chart__ref" x1="${x0}" x2="${x1}" y1="${y}" y2="${y}"/>`);
   if (r.label) parts.push(`<text class="chart__ref-label" x="${x1}" y="${f1(+y - 5)}" text-anchor="end">${esc(r.label)}</text>`);
 }
 
 function refV(parts, r, xs, y0, y1) {
-  const x = f1(xs.map(r.x ?? r.value));
+  const x = f1(xs.map(r.x));
   parts.push(`<line class="chart__ref" x1="${x}" x2="${x}" y1="${y0}" y2="${y1}"/>`);
   if (r.label) parts.push(`<text class="chart__ref-label" x="${x}" y="${y0 - 5}" text-anchor="middle">${esc(r.label)}</text>`);
 }
@@ -163,7 +184,7 @@ function renderColumns(spec) {
   const iw = W - PAD.left - PAD.right;
   const ih = H - PAD.top - PAD.bottom;
   const errs = series.map((s) => s.data.map((v, i) => errInterval(v, s.error?.[i])));
-  const values = [...series.flatMap((s) => s.data), ...errs.flat(2), ...refs.map((r) => r.y ?? r.value)];
+  const values = [...series.flatMap((s) => s.data), ...errs.flat(2), ...refs.map((r) => r.y)];
   const ys = makeScale(values, { min: spec.y_min, max: spec.y_max, log: spec.y_log, zero: type === "bar" }, [PAD.top + ih, PAD.top]);
   const parts = [];
   yAxis(parts, ys, PAD.left, W - PAD.right);
@@ -220,7 +241,7 @@ function renderHbar(spec) {
   const height = plotBottom + PAD.bottom;
 
   const errs = series.map((s) => s.data.map((v, i) => errInterval(v, s.error?.[i])));
-  const values = [...series.flatMap((s) => s.data), ...errs.flat(2), ...refs.map((r) => r.x ?? r.value)];
+  const values = [...series.flatMap((s) => s.data), ...errs.flat(2), ...refs.map((r) => r.x)];
   const xs = makeScale(values, { min: spec.x_min, max: spec.x_max, log: spec.x_log, zero: true }, [left, W - right]);
   const parts = [];
   xAxis(parts, xs, plotTop, plotBottom);
@@ -256,7 +277,7 @@ function renderScatter(spec) {
   const ih = H - PAD.top - PAD.bottom;
   const errs = series.map((s) => s.data.map((p, i) => errInterval(p[1], s.error?.[i])));
   const xVals = [...series.flatMap((s) => s.data.map((p) => p[0])), ...refs.map((r) => r.x)];
-  const yVals = [...series.flatMap((s) => s.data.map((p) => p[1])), ...errs.flat(2), ...refs.map((r) => r.y ?? r.value)];
+  const yVals = [...series.flatMap((s) => s.data.map((p) => p[1])), ...errs.flat(2), ...refs.map((r) => r.y)];
   const xs = makeScale(xVals, { min: spec.x_min, max: spec.x_max, log: spec.x_log }, [PAD.left, W - PAD.right]);
   const ys = makeScale(yVals, { min: spec.y_min, max: spec.y_max, log: spec.y_log }, [PAD.top + ih, PAD.top]);
   const parts = [];

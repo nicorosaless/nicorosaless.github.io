@@ -20,7 +20,9 @@ function Logo({ src, alt, scale = 1 }) {
     if (height > MAX_H) [width, height] = [MAX_H * ratio, MAX_H];
     setSize({ width: Math.round(width), height: Math.round(height) });
   };
-  return <img src={src} alt={alt} title={alt} onLoad={onLoad} style={size ?? { height: 28, opacity: 0 }} />;
+  // Until it is measured the logo is hidden by a class, not an inline style, so the <noscript> rule in
+  // index.html can show the prerendered logos when JavaScript never runs.
+  return <img src={src} alt={alt} title={alt} onLoad={onLoad} className={size ? undefined : "is-measuring"} style={size ?? undefined} />;
 }
 
 const ICONS = {

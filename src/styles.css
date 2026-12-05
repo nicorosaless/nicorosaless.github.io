@@ -736,6 +736,12 @@ p {
     opacity: 0.85;
 }
 
+.xp__logo img.is-measuring {
+    height: 28px;
+    max-width: 128px;
+    opacity: 0;
+}
+
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) .xp__logo img {
         filter: brightness(0) invert(1);

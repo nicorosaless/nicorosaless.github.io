@@ -19,7 +19,8 @@
         if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
       } catch {}
     </script>
-    <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
+    <!-- The site stylesheet loads after this block, so these rules need :root to win on specificity. -->
+    <noscript><style>:root .reveal { opacity: 1; transform: none; } :root .xp__logo img.is-measuring { opacity: 0.85; }</style></noscript>
   </head>
   <body>
     <div id="root"></div>

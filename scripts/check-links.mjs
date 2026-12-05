@@ -2,8 +2,9 @@
 // Checks every href and src in the built site (dist/).
 //   node scripts/check-links.mjs            internal links only (offline, fast)
 //   node scripts/check-links.mjs --external  also requests each external URL once
-// Internal: the target file must exist in dist/. External: any status >= 400 is broken, except
-// sites that block scripts outright (LinkedIn answers 999), which are reported as unchecked.
+// Internal: the target file must exist in dist/. External: any status >= 400, network error or
+// timeout (8 s) is broken, except on hosts that block scripts outright: LinkedIn answers 999 or
+// stalls, so its links are reported as unchecked instead of failing the run.
 import { existsSync, statSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
 import { join, relative, resolve } from "node:path";
@@ -11,7 +12,13 @@ import { join, relative, resolve } from "node:path";
 const DIST = resolve("dist");
 const SITE = "https://nicorosaless.github.io";
 const checkExternal = process.argv.includes("--external");
+const TIMEOUT_MS = 8000;
 const BLOCKS_BOTS = new Set([999]);
+const BOT_WALLED_HOSTS = ["linkedin.com"];
+const botWalled = (url) => {
+  const host = new URL(url).hostname;
+  return BOT_WALLED_HOSTS.some((h) => host === h || host.endsWith(`.${h}`));
+};
 
 async function htmlFiles(dir, out = []) {
   for (const e of await readdir(dir, { withFileTypes: true })) {
@@ -59,16 +66,24 @@ if (checkExternal) {
   const results = await Promise.all(
     [...external].map(async ([url, where]) => {
       try {
-        const res = await fetch(url, { method: "GET", redirect: "follow", headers: { "user-agent": "Mozilla/5.0 (link check)" } });
+        const res = await fetch(url, {
+          method: "GET",
+          redirect: "follow",
+          headers: { "user-agent": "Mozilla/5.0 (link check)" },
+          signal: AbortSignal.timeout(TIMEOUT_MS),
+        });
+        await res.body?.cancel();
         return { url, where, status: res.status };
       } catch (err) {
-        return { url, where, status: `error: ${err.cause?.code ?? err.message}` };
+        const timedOut = err.name === "TimeoutError" || err.name === "AbortError";
+        return { url, where, status: timedOut ? `timeout after ${TIMEOUT_MS / 1000} s` : `error: ${err.cause?.code ?? err.message}` };
       }
     }),
   );
   for (const r of results) {
-    if (BLOCKS_BOTS.has(r.status)) unchecked.push(`${r.url} (${r.status})`);
-    else if (typeof r.status !== "number" || r.status >= 400) broken.push(`${r.where}: ${r.url} → ${r.status}`);
+    const failed = typeof r.status !== "number" || r.status >= 400;
+    if (BLOCKS_BOTS.has(r.status) || (failed && botWalled(r.url))) unchecked.push(`${r.url} (${r.status})`);
+    else if (failed) broken.push(`${r.where}: ${r.url} → ${r.status}`);
   }
 }
 
