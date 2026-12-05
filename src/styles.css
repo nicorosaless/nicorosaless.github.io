@@ -461,6 +461,36 @@ p {
     opacity: 0.75;
 }
 
+.chart__err {
+    fill: none;
+    stroke: var(--color-fg-72);
+    stroke-width: 1.25;
+}
+
+.chart__ref {
+    stroke: var(--color-fg-48);
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
+}
+
+.chart__ref-label,
+.chart__point-label,
+.chart__value {
+    font-family: var(--font-family);
+    font-size: 11px;
+    fill: var(--color-fg-48);
+    font-variant-numeric: tabular-nums;
+}
+
+.chart__point-label,
+.chart__value {
+    fill: var(--color-fg-72);
+}
+
+.chart__cat {
+    fill: var(--color-fg-72);
+}
+
 .chart__axes,
 .chart__caption {
     margin: 6px 0 0;
