@@ -20,7 +20,7 @@ $$
 \text{MFU} = \frac{\text{FLOPs por token} \times \text{tok/s}}{\text{pico}}
 $$
 
-Dentro de `\text{}`, mejor sin tildes: KaTeX las espacia mal. Una fórmula mal escrita rompe el build con el error de KaTeX, así que nunca se publica a medias.
+Las tildes dentro de `\text{}` funcionan: $t_{\text{máx}} = \text{tamaño} / \text{señal}$. Una fórmula mal escrita rompe el build con el error de KaTeX, así que nunca se publica a medias.
 
 ## Código
 

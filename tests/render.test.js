@@ -1,6 +1,8 @@
 // Runs from the repo root (npm test), because posts and media paths are relative to it.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { loadPosts, renderMarkdown } from "../scripts/blog/render.js";
 
 const count = (html, re) => (html.match(re) ?? []).length;
@@ -32,6 +34,35 @@ test("the style guide renders KaTeX, Shiki, audio, footnotes and every chart typ
 
   assert.match(html, /<mark>resaltar texto<\/mark>/);
   assert.doesNotMatch(html, /comentarios que no se publican/);
+});
+
+// The markdown plugin renders with its own KaTeX; the page loads katex.min.css from ours. If the two
+// drift apart (0.19 CSS against 0.16 HTML), layout classes like .base and .strut lose their rules.
+test("every layout class KaTeX emits has a rule in the CSS the site imports", async () => {
+  const require = createRequire(import.meta.url);
+  const pluginRequire = createRequire(require.resolve("@vscode/markdown-it-katex"));
+  assert.equal(
+    pluginRequire("katex/package.json").version,
+    require("katex/package.json").version,
+    "markdown-it-katex and the site must resolve the same katex",
+  );
+
+  const css = readFileSync(require.resolve("katex/dist/katex.min.css"), "utf8");
+  const html = await renderMarkdown(
+    "Inline $x_i^2 + \\frac{a}{b}$, $t_{\\text{gen}}$ and $\\sqrt{x}$.\n\n$$\n\\sum_{k=1}^n \\binom{n}{k} \\qquad \\text{MFU}\n$$\n",
+  );
+  const classes = new Set();
+  for (const [, list] of html.replace(/<math[\s\S]*?<\/math>/g, "").matchAll(/class="([^"]+)"/g)) {
+    for (const c of list.split(/\s+/)) classes.add(c);
+  }
+  // Atom classes KaTeX emits for spacing logic and that carry no CSS of their own.
+  const semanticOnly = new Set(["mord", "mbin", "mrel", "mop", "mopen", "mclose", "mpunct", "minner", "mtight", "text", "katex-block"]);
+  const hasRule = (c) => new RegExp(`\\.${c.replace(/[^\w-]/g, "\\$&")}(?![\\w-])`).test(css);
+  for (const c of ["base", "strut", "vlist", "msupsub", "sizing", "mfrac", "katex-display"]) {
+    assert.ok(classes.has(c), `sample should emit .${c}`);
+  }
+  const missing = [...classes].filter((c) => !semanticOnly.has(c) && !hasRule(c));
+  assert.deepEqual(missing, [], `KaTeX classes without CSS: ${missing.join(", ")}`);
 });
 
 test("published posts load in production mode", async () => {
