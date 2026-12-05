@@ -5,6 +5,7 @@ import { hackathons, jobs, links, models, projects } from "./data/profile";
 import Timeline from "./components/Timeline";
 import { ModelList, ProjectList } from "./components/Projects";
 import SoleSpaceDemo from "./components/SoleSpaceDemo";
+import { samePage } from "./route-change";
 
 const HOME_URL = import.meta.env.BASE_URL;
 const BLOG_URL = `${HOME_URL}blog/`;
@@ -306,10 +307,14 @@ function Post({ post }) {
 export default function App({ path }) {
   const [route, setRoute] = useState(() => (path != null ? routeFor(path) : getCurrentRoute()));
   const [theme, toggleTheme] = useTheme();
+  const routeRef = useRef(route);
 
   useEffect(() => {
     function handleHashChange() {
-      setRoute(getCurrentRoute());
+      const next = getCurrentRoute();
+      if (samePage(routeRef.current, next)) return;
+      routeRef.current = next;
+      setRoute(next);
       window.scrollTo(0, 0);
     }
     window.addEventListener("hashchange", handleHashChange);
