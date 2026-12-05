@@ -102,13 +102,13 @@ export const hackathons = [
   },
 ];
 
-// The three models being trained for Hugging Face. A link appears only once its target is public:
-// until then the row shows its status and nothing else. No numbers before there is a source to cite.
+// The three projects headed for Hugging Face: two models and a benchmark. A link appears only once its
+// target is public: until then the row shows its status and nothing else. No numbers before there is a source to cite.
 export const models = [
   {
     name: "Xerra",
     area: "Speech · distillation",
-    oneLiner: "A Catalan text-to-speech model distilled to run on a desktop CPU, trained only on open data.",
+    oneLiner: "A Catalan text-to-speech model that runs on a desktop CPU, fine-tuned and distilled only on openly licensed Catalan data.",
     status: "In training",
     links: {},
   },
@@ -116,7 +116,7 @@ export const models = [
     name: "SecreBench Open",
     area: "Agents · evals · RL",
     oneLiner:
-      "A benchmark for agents that can take irreversible actions. A task gets in only if a null agent and four mutant agents fail it. It is the starting point for RL post-training of an agent that fits in 8 GB of VRAM.",
+      "A benchmark for agents that can take irreversible actions. A task gets in only if its reference solution passes three runs in a row and the agents built to fail it do fail: one that does nothing (unless doing nothing is the right answer) and at least two mutants, more on irreversible and prompt-injection tasks. It is the starting point for RL post-training of an agent that fits in 8 GB of VRAM.",
     status: "In progress",
     links: {},
   },
@@ -124,8 +124,8 @@ export const models = [
     name: "pomelo-lm",
     area: "Pretraining · systems",
     oneLiner:
-      "A small LLM pretraining stack written from scratch and tested for exact parity with nanochat. Next: mid-training, compression and healing.",
-    status: "In progress",
+      "A small LLM pretraining stack written from scratch. It matches nanochat bit for bit on CPU and within run-to-run noise on GPU. Mid-training, compression and healing come next.",
+    status: "Base model trained",
     links: {},
   },
 ];

@@ -167,8 +167,8 @@ function HomePage() {
         <h1 className="intro__title">Nicolas Rosales</h1>
         <div className="intro__body">
           <p>
-            I work on ML systems and model training: pretraining, mid-training, post-training with RL, audio models
-            and evals. I'm a third-year Artificial Intelligence student at UPC in Barcelona.
+            I work on ML systems and model training: pretraining, post-training with RL, audio models and evals. I'm a
+            third-year Artificial Intelligence student at UPC in Barcelona.
           </p>
           <p>
             Before this I built products: two summers as an AI engineer intern at Accenture, on agents and GraphRAG,
@@ -180,7 +180,10 @@ function HomePage() {
 
       <section className="section">
         <h2 className="section__title">Models</h2>
-        <p className="section__lede">Three models I'm training to release on Hugging Face, with code and a write-up for each.</p>
+        <p className="section__lede">
+          Work in progress for Hugging Face: a speech model in training, an agent benchmark being built and a
+          pretraining stack with an unreleased base model. None is out yet; each gets code and a write-up when it is.
+        </p>
         <ModelList items={models} />
       </section>
 

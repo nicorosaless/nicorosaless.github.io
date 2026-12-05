@@ -20,7 +20,8 @@ test("models only carry links that are set, and say their status", () => {
 });
 
 test("projects that are not public are not listed", () => {
-  // Private or not-yet-created repos as of 2026-12-05. Move one out only after it is public.
-  const notPublic = ["tts-ca", "secretaria-upc", "pomelo-lm", "xerra", "secrebench-open", "project1"];
+  // The models on this page whose repos are not public yet (2026-12-05). Move one out only after it is.
+  // Other private repos are not named here; `npm run check:links` catches any link that 404s.
+  const notPublic = ["pomelo-lm", "xerra", "secrebench-open"];
   for (const p of projects) assert.ok(!notPublic.includes(p.repo.split("/")[1]), `${p.repo} is not public`);
 });
