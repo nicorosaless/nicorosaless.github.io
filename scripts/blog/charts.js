@@ -154,7 +154,7 @@ function refH(parts, r, ys, x0, x1) {
 function refV(parts, r, xs, y0, y1) {
   const x = f1(xs.map(r.x ?? r.value));
   parts.push(`<line class="chart__ref" x1="${x}" x2="${x}" y1="${y0}" y2="${y1}"/>`);
-  if (r.label) parts.push(`<text class="chart__ref-label" x="${f1(+x + 5)}" y="${y0 + 10}">${esc(r.label)}</text>`);
+  if (r.label) parts.push(`<text class="chart__ref-label" x="${x}" y="${y0 - 5}" text-anchor="middle">${esc(r.label)}</text>`);
 }
 
 // line and bar: categories along x, values up y.
@@ -214,7 +214,8 @@ function renderHbar(spec) {
   const longest = Math.max(...labels.map((l) => String(l).length));
   const left = Math.min(240, Math.max(64, Math.round(longest * 6.6) + 16));
   const right = spec.show_values ? 56 : PAD.right;
-  const plotTop = PAD.top;
+  // Room above the rows for reference-line labels, which sit on top of the plot.
+  const plotTop = PAD.top + (refs.some((r) => r.label) ? 12 : 0);
   const plotBottom = plotTop + rowH * labels.length;
   const height = plotBottom + PAD.bottom;
 

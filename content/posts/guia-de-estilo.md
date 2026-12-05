@@ -10,7 +10,7 @@ Este post es `draft: true`: solo se ve en `npm run dev`, nunca en producción. �
 
 ## Fórmulas
 
-KaTeX, con la misma sintaxis que Obsidian. En línea: el factor de tiempo real es $\mathrm{RTF} = t_{\text{síntesis}} / t_{\text{audio}}$ y la recompensa vale $r = 0{,}6\,h + 0{,}4\,s$. Un `$` suelto, como en «cuesta 5 $», no abre una fórmula.
+KaTeX, con la misma sintaxis que Obsidian. En línea: el factor de tiempo real es $\mathrm{RTF} = t_{\text{gen}} / t_{\text{audio}}$ y la recompensa vale $r = 0{,}6\,h + 0{,}4\,s$. Un `$` suelto, como en «cuesta 5 $», no abre una fórmula.
 
 En bloque:
 
@@ -20,7 +20,7 @@ $$
 \text{MFU} = \frac{\text{FLOPs por token} \times \text{tok/s}}{\text{pico}}
 $$
 
-Una fórmula mal escrita rompe el build con el error de KaTeX, así que nunca se publica a medias.
+Dentro de `\text{}`, mejor sin tildes: KaTeX las espacia mal. Una fórmula mal escrita rompe el build con el error de KaTeX, así que nunca se publica a medias.
 
 ## Código
 
