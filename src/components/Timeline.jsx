@@ -52,8 +52,17 @@ function ResourceLinks({ links, title }) {
   );
 }
 
-// Rail · logos · text. Used for both jobs and hackathons.
-export default function Timeline({ items }) {
+function Body({ text }) {
+  return text.split("\n\n").map((para) => (
+    <p key={para.slice(0, 24)} className="xp__text">
+      {para}
+    </p>
+  ));
+}
+
+// Rail · logos · text. Used for both jobs and hackathons. `collapsible` folds each body into a
+// <details>, so the list reads as one line per item.
+export default function Timeline({ items, collapsible = false }) {
   return (
     <ol className="xp">
       {items.map((item) => (
@@ -77,11 +86,15 @@ export default function Timeline({ items }) {
                 {item.links && <ResourceLinks links={item.links} title={item.title} />}
               </div>
             )}
-            {item.body?.split("\n\n").map((para) => (
-              <p key={para.slice(0, 24)} className="xp__text">
-                {para}
-              </p>
-            ))}
+            {item.body &&
+              (collapsible ? (
+                <details className="xp__more">
+                  <summary>What we built</summary>
+                  <Body text={item.body} />
+                </details>
+              ) : (
+                <Body text={item.body} />
+              ))}
           </div>
         </li>
       ))}

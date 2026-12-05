@@ -11,6 +11,7 @@ export const SITE = {
 
 export const PAGES = [
   { path: "/", title: SITE.title, description: SITE.description },
+  { path: "/projects/", title: `Projects · ${SITE.name}`, description: "Models in training and public code. Every project links to its GitHub repository." },
   { path: "/blog/", title: `Blog · ${SITE.name}`, description: "Technical notes on training, measuring and shipping models." },
 ];
 

@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight, Moon, Sun } from "lucide-react";
 import { posts } from "virtual:blog";
-import { hackathons, jobs, links } from "./data/profile";
+import { hackathons, jobs, links, models, projects } from "./data/profile";
 import Timeline from "./components/Timeline";
-import Interests from "./components/Interests";
+import { ModelList, ProjectList } from "./components/Projects";
 import SoleSpaceDemo from "./components/SoleSpaceDemo";
 
 const HOME_URL = import.meta.env.BASE_URL;
 const BLOG_URL = `${HOME_URL}blog/`;
+const PROJECTS_URL = `${HOME_URL}projects/`;
+const FEED_URL = `${HOME_URL}feed.xml`;
 const THEME_KEY = "theme";
 const t = { copyCode: "Copy", copied: "Copied" };
 
@@ -18,6 +20,7 @@ const trim = (path) => path.replace(/\/+$/, "");
 export function routeFor(pathname, hash = "") {
   const path = trim(pathname);
   if (path === trim(BLOG_URL)) return { page: "blog" };
+  if (path === trim(PROJECTS_URL)) return { page: "projects" };
   const post = posts.find((p) => path === trim(postUrl(p.slug)));
   if (post) return { page: "post", post };
   if (hash === "#solespace") return { page: "solespace" };
@@ -97,6 +100,9 @@ function TopBar({ page, theme, onThemeToggle }) {
         <a href={HOME_URL} aria-current={page === "home" ? "page" : undefined}>
           home
         </a>
+        <a href={PROJECTS_URL} aria-current={page === "projects" ? "page" : undefined}>
+          projects
+        </a>
         <a href={BLOG_URL} aria-current={page === "blog" || page === "post" ? "page" : undefined}>
           blog
         </a>
@@ -108,7 +114,7 @@ function TopBar({ page, theme, onThemeToggle }) {
   );
 }
 
-function PostList({ items }) {
+function PostList({ items, withDescription = false }) {
   return (
     <ul className="post-list">
       {items.map((post) => (
@@ -120,6 +126,7 @@ function PostList({ items }) {
             </span>
             <span className="post-link__date">{formatDate(tr(post).date)}</span>
           </a>
+          {withDescription && tr(post).description && <p className="post-link__desc">{tr(post).description}</p>}
         </li>
       ))}
     </ul>
@@ -131,6 +138,7 @@ function Footer() {
     { label: "GitHub", href: links.github },
     { label: "LinkedIn", href: links.linkedin },
     { label: "Email", href: links.email },
+    { label: "RSS", href: FEED_URL },
   ];
   return (
     <footer className="footer">
@@ -150,23 +158,47 @@ function Footer() {
 
 function HomePage() {
   useReveal();
-  const latest = posts.slice(0, 3);
+  const latest = posts.slice(0, 5);
+  const featured = projects.filter((p) => p.featured);
   return (
     <>
       <section className="intro">
         <h1 className="intro__title">Nicolas Rosales</h1>
         <div className="intro__body">
           <p>
-            I'm Nicolas, an Artificial Intelligence student at UPC in Barcelona. I was a Software Engineer at Quality
-            Chemicals, building Kora, their operations platform for regulated industries, and spent two summers as an AI
-            Engineer intern at Accenture working on agents and GraphRAG. In January I join Mango's product team as a data
-            science intern.
+            I work on ML systems and model training: pretraining, mid-training, post-training with RL, audio models
+            and evals. I'm a third-year Artificial Intelligence student at UPC in Barcelona.
           </p>
           <p>
-            In my free time I study whatever catches my interest in maths and machine learning, go to the gym, and also
-            enjoy wrestling, BJJ and racket sports. Right now I'm most interested in audio models.
+            Before this I built products: two summers as an AI engineer intern at Accenture, on agents and GraphRAG,
+            and full-stack and agent work on Kora, an operations platform for regulated industries. In January I join
+            Mango as a data science intern.
           </p>
         </div>
+      </section>
+
+      <section className="section">
+        <h2 className="section__title">Models</h2>
+        <p className="section__lede">Three models I'm training to release on Hugging Face, with code and a write-up for each.</p>
+        <ModelList items={models} />
+      </section>
+
+      {latest.length > 0 && (
+        <section className="section">
+          <h2 className="section__title">Writing</h2>
+          <PostList items={latest} withDescription />
+          <a className="go-link" href={BLOG_URL}>
+            All posts →
+          </a>
+        </section>
+      )}
+
+      <section className="section">
+        <h2 className="section__title">Selected code</h2>
+        <ProjectList items={featured} />
+        <a className="go-link" href={PROJECTS_URL}>
+          All projects →
+        </a>
       </section>
 
       <section className="section">
@@ -175,24 +207,37 @@ function HomePage() {
       </section>
 
       <section className="section">
-        <h2 className="section__title">Interests</h2>
-        <Interests />
-      </section>
-
-      <section className="section">
         <h2 className="section__title">Hackathons</h2>
-        <Timeline items={hackathons} />
+        <Timeline items={hackathons} collapsible />
       </section>
+    </>
+  );
+}
 
-      {latest.length > 0 && (
-        <section className="section">
-          <h2 className="section__title">Latest blog posts</h2>
-          <PostList items={latest} />
-          <a className="go-link" href={BLOG_URL}>
-            Go to blog →
-          </a>
+function ProjectsPage() {
+  useReveal();
+  useEffect(() => {
+    document.title = "Projects · Nicolas Rosales";
+  }, []);
+  const groups = [...new Set(projects.map((p) => p.group))];
+  return (
+    <>
+      <section>
+        <h1 className="intro__title">Projects</h1>
+        <p className="page-lede">
+          Every project here links to its public GitHub repository. The models get their links when the weights are out.
+        </p>
+      </section>
+      <section className="section section--tight">
+        <h2 className="section__title">Models in training</h2>
+        <ModelList items={models} />
+      </section>
+      {groups.map((g) => (
+        <section key={g} className="section section--tight">
+          <h2 className="section__title">{g}</h2>
+          <ProjectList items={projects.filter((p) => p.group === g)} />
         </section>
-      )}
+      ))}
     </>
   );
 }
@@ -273,6 +318,7 @@ export default function App({ path }) {
 
   let page;
   if (route.page === "solespace") page = <SoleSpacePage />;
+  else if (route.page === "projects") page = <ProjectsPage />;
   else if (route.page === "post") page = <Post post={route.post} />;
   else if (route.page === "blog") page = <BlogPage />;
   else page = <HomePage />;

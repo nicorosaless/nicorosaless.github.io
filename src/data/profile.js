@@ -1,4 +1,4 @@
-const asset = (path) => `${import.meta.env.BASE_URL}${path}`;
+const asset = (path) => `${import.meta.env?.BASE_URL ?? "/"}${path}`;
 const logo = (file) => asset(`logos/${file}`);
 const gh = (repo) => `https://github.com/${repo}`;
 
@@ -48,7 +48,7 @@ export const hackathons = [
   {
     date: "Oct 2026",
     title: "Respira Hackathon",
-    result: "Winner · Early COPD challenge",
+    result: "Winner · Early COPD challenge · AUC 0.91",
     logos: [
       { src: logo("hack/astrazeneca.svg"), alt: "AstraZeneca" },
       { src: logo("hack/ciberes.svg"), alt: "CIBERES" },
@@ -102,99 +102,109 @@ export const hackathons = [
   },
 ];
 
-// Interests: field → topic → thread. Each field is as wide as the threads under it.
-// Leaves are what I am actually doing or have done; `href` only for public repos.
-export const interests = [
+// The three models being trained for Hugging Face. A link appears only once its target is public:
+// until then the row shows its status and nothing else. No numbers before there is a source to cite.
+export const models = [
   {
-    id: "ml",
-    label: "machine learning",
-    children: [
-      {
-        label: "generative",
-        children: [
-          { label: "Flow matching in pixel space, no VAE", note: "pixel-flow · distilled to 1–4 steps" },
-          { label: "Discrete diffusion language models", note: "minidllm · trained on Don Quijote" },
-          { label: "Latent spaces you can walk", note: "SoleSpace · 2D VAE atlas", href: gh("nicorosaless/manifoldvisualizer") },
-        ],
-      },
-      {
-        label: "interp",
-        children: [
-          { label: "Sparse autoencoders on GPT-2", note: "TopK SAE · layer 6 MLP" },
-          { label: "How features appear during pretraining", note: "pomelo-interp · crosscoders, induction heads" },
-        ],
-      },
-      {
-        label: "speech",
-        children: [
-          { label: "Catalan text-to-speech from scratch", note: "tts-ca · CALM on Mimi latents" },
-          { label: "Turn-taking in voice agents", note: "veu-agent · p50 / p95 per stage" },
-          { label: "Local speech-to-text on a Mac", note: "LocalWhisper · whisper.cpp, Qwen3-ASR", href: gh("nicorosaless/LocalWhisper") },
-        ],
-      },
-      {
-        label: "kernels",
-        children: [
-          { label: "FlashAttention forward and backward in Triton", note: "kernels · tested against PyTorch" },
-          { label: "MoE and FP8 attention decode on H200", note: "Open Kernel Challenge · 1.68× SGLang", href: gh("nicorosaless/musespark-openchallenge") },
-        ],
-      },
-    ],
+    name: "Xerra",
+    area: "Speech · distillation",
+    oneLiner: "A Catalan text-to-speech model distilled to run on a desktop CPU, trained only on open data.",
+    status: "In training",
+    links: {},
   },
   {
-    id: "data",
-    label: "data",
-    children: [
-      {
-        label: "imaging",
-        children: [
-          { label: "Lung damage before COPD", note: "MAPS · CT + spirometry", href: gh("nicorosaless/respirahackathon2026") },
-          { label: "Fibrosis prognosis", note: "FibroPred" },
-        ],
-      },
-      {
-        label: "recsys",
-        children: [
-          { label: "Real-time ranking under 3 s", note: "Tinybird · Datathon FME 2026" },
-          { label: "Next public procedure", note: "eCityclic · transformer", href: gh("nicorosaless/ecityclic-recommender") },
-        ],
-      },
-      {
-        label: "odd data",
-        children: [
-          { label: "Who has the ball, every frame", note: "LaLiga tracking · More than a Hack" },
-          { label: "Molecules from mass spectra", note: "Kaggle · CASMI 2026" },
-          { label: "Which LLM wrote this", note: "Kaggle · Name that LLM" },
-        ],
-      },
-    ],
+    name: "SecreBench Open",
+    area: "Agents · evals · RL",
+    oneLiner:
+      "A benchmark for agents that can take irreversible actions. A task gets in only if a null agent and four mutant agents fail it. It is the starting point for RL post-training of an agent that fits in 8 GB of VRAM.",
+    status: "In progress",
+    links: {},
   },
   {
-    id: "swe",
-    label: "software",
-    children: [
-      {
-        label: "agents",
-        children: [
-          { label: "Knowledge graphs that build themselves", note: "GraphRAG · Accenture" },
-          { label: "Copilots with business context", note: "Kora · Quality Chemicals" },
-          { label: "A personal assistant with a voice", note: "Hermes · MLX TTS", href: gh("nicorosaless/nicobot") },
-        ],
-      },
-      {
-        label: "local apps",
-        children: [
-          { label: "Prompt rewriting on a hotkey", note: "Promptlo · Swift + Ollama", href: gh("nicorosaless/Promptlo.app") },
-          { label: "Private RAG and web search", note: "pomeloGPT", href: gh("nicorosaless/pomeloGPT") },
-        ],
-      },
-      {
-        label: "infra",
-        children: [
-          { label: "Jobs on MareNostrum 5", note: "Slurm · Singularity" },
-          { label: "Experiment journals with predictions first", note: "every repo above" },
-        ],
-      },
-    ],
+    name: "pomelo-lm",
+    area: "Pretraining · systems",
+    oneLiner:
+      "A small LLM pretraining stack written from scratch and tested for exact parity with nanochat. Next: mid-training, compression and healing.",
+    status: "In progress",
+    links: {},
   },
 ];
+
+// Public code. Rule: every project listed here has a public GitHub repository (`repo`).
+// Check before adding one: gh repo view <repo> --json visibility
+export const projects = [
+  {
+    name: "Muse Spark kernels",
+    repo: "nicorosaless/musespark-openchallenge",
+    group: "Systems and models",
+    oneLiner: "Decode kernels for the Open Kernel Challenge 2026, timed on the judge's H200: 1.68× faster than SGLang on the full decoder layer.",
+    featured: true,
+  },
+  {
+    name: "LocalWhisper",
+    repo: "nicorosaless/LocalWhisper",
+    group: "Systems and models",
+    oneLiner: "Local, low-latency speech-to-text in the macOS menu bar, with whisper.cpp and other backends to pick from at runtime.",
+    featured: true,
+  },
+  {
+    name: "SoleSpace",
+    repo: "nicorosaless/manifoldvisualizer",
+    group: "Systems and models",
+    oneLiner: "A 2D VAE latent atlas of FashionMNIST that you can walk through.",
+    links: { demo: asset("#solespace") },
+  },
+  {
+    name: "eCityclic recommender",
+    repo: "nicorosaless/ecityclic-recommender",
+    group: "Systems and models",
+    oneLiner: "A transformer over 502 procedure types that suggests a citizen's next procedure at Lleida City Council. Won the eCityclic challenge at HackEPS.",
+  },
+  {
+    name: "PicSort",
+    repo: "nicorosaless/PicSort",
+    group: "Systems and models",
+    oneLiner: "Unsupervised image clustering with ResNet50 embeddings and HDBSCAN.",
+  },
+  {
+    name: "MAPS",
+    repo: "nicorosaless/respirahackathon2026",
+    group: "Data",
+    oneLiner:
+      "Lung damage before COPD from chest CT, measured against what is expected for age, sex, height and smoking. AUC 0.91 on unseen patients. Won Respira Hackathon 2026.",
+    links: { post: asset("maps/") },
+    featured: true,
+  },
+  {
+    name: "Mango demand forecast",
+    repo: "nicorosaless/Mango-DatathonFME25",
+    group: "Data",
+    oneLiner: "First of 26 teams in the Mango challenge at the FME UPC Datathon: units to produce per garment, from past seasons and image embeddings.",
+  },
+  {
+    name: "Ball possession from tracking",
+    repo: "nicorosaless/porks-in-barca-mtah2027",
+    group: "Data",
+    oneLiner: "Who has the ball in every frame of automatic football tracking data. Phase 1 of More Than a Hack 2027.",
+  },
+  {
+    name: "CooperGraph",
+    repo: "nicorosaless/CooperGraph",
+    group: "Apps",
+    oneLiner: "A knowledge graph of 600+ NASA space biology papers, with a voice agent to explore it.",
+  },
+  {
+    name: "pomeloGPT",
+    repo: "nicorosaless/pomeloGPT",
+    group: "Apps",
+    oneLiner: "A local chat app with RAG, web search and an Ollama model manager.",
+  },
+  {
+    name: "Promptlo",
+    repo: "nicorosaless/Promptlo.app",
+    group: "Apps",
+    oneLiner: "Rewrites the selected text in any macOS app on a hotkey, with a local Ollama model.",
+  },
+];
+
+export const repoUrl = (repo) => gh(repo);

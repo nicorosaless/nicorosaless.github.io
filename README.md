@@ -83,8 +83,11 @@ de iPhone. Un clip de 5 a 10 segundos a 64 kbps pesa menos de 100 KB.
 - `scripts/prerender.mjs` renderiza cada página con React en el servidor y mete
   el resultado en su HTML, así que buscadores y previsualizaciones ven el texto
   sin ejecutar JavaScript.
-- Las páginas que no son posts (`/`, `/blog/`) se declaran en
+- Las páginas que no son posts (`/`, `/projects/`, `/blog/`) se declaran en
   `scripts/blog/site.js`.
+- Los proyectos y modelos de la portada están en `src/data/profile.js`. Regla:
+  un proyecto solo aparece como publicado si tiene un repo público en GitHub, y
+  un modelo solo lleva enlaces cuando existen.
 
 `BLOG_DRAFTS=1 npm run build` construye también los borradores, para
 comprobar uno de punta a punta. Ese build no se despliega.
