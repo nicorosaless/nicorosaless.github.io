@@ -193,7 +193,7 @@ function HomePage() {
 
       <section className="section">
         <h2 className="section__title">Projects</h2>
-        <ProjectNotes items={featured} withMore={false} />
+        <ProjectNotes items={featured} />
         <a className="go-link" href={PROJECTS_URL}>
           All projects →
         </a>

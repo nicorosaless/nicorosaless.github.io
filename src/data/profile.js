@@ -108,7 +108,7 @@ export const hackathons = [
 // (a hackathon, a challenge, or a side project) and is left out when it is not known; `lang` is
 // the repo's main language on GitHub. `story` is the paragraph the
 // projects page shows, first person, with [words](href) links; the GitHub link goes in an icon next
-// to the name. A project without a story goes in the short list at the end with its `oneLiner`.
+// to the name.
 export const projects = [
   {
     name: "Muse Spark kernels",
@@ -138,14 +138,6 @@ export const projects = [
     origin: "HackEPS · winner",
     lang: "Jupyter",
     oneLiner: "A transformer over 502 procedure types that suggests a citizen's next procedure at Lleida City Council. Won the eCityclic challenge at HackEPS.",
-  },
-  {
-    name: "PicSort",
-    repo: "nicorosaless/PicSort",
-    started: "2025-11",
-    origin: "Side project",
-    lang: "Python",
-    oneLiner: "Unsupervised image clustering with ResNet50 embeddings and HDBSCAN.",
   },
   {
     name: "MAPS",
@@ -184,14 +176,6 @@ export const projects = [
     started: "2025-10",
     lang: "Python",
     oneLiner: "A knowledge graph of 600+ NASA space biology papers, with a voice agent to explore it.",
-  },
-  {
-    name: "Promptlo",
-    repo: "nicorosaless/Promptlo.app",
-    started: "2025-10",
-    origin: "Side project",
-    lang: "Swift",
-    oneLiner: "Rewrites the selected text in any macOS app on a hotkey, with a local Ollama model.",
   },
 ];
 

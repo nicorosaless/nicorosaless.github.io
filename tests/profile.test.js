@@ -30,8 +30,9 @@ test("story links become pieces in order", () => {
   assert.deepEqual(storyParts("No links here."), ["No links here."]);
 });
 
-test("project stories have no broken link markup", () => {
-  for (const p of projects.filter((x) => x.story)) {
+test("every project has a story with no broken link markup", () => {
+  for (const p of projects) {
+    assert.ok(p.story, `${p.name}: needs a story`);
     assert.doesNotMatch(p.story.replace(/\[[^\]]+\]\([^)\s]+\)/g, ""), /[[\]]/, `${p.name}: broken link markup`);
   }
 });
