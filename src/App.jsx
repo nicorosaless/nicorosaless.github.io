@@ -168,7 +168,7 @@ function HomePage() {
           </p>
           <p>
             Before this I built products: two summers as an AI engineer intern at Accenture, on agents and GraphRAG,
-            and full-stack and agent work on Kora, an operations platform for regulated industries. In January I join
+            and full-stack and agent work at Quality Chemicals, on an operations platform for regulated industries. In January I join
             Mango as a data science intern.
           </p>
         </div>

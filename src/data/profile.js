@@ -172,8 +172,9 @@ export const projects = [
   {
     name: "CooperGraph",
     repo: "nicorosaless/CooperGraph",
-    story: "CooperGraph is a knowledge graph of more than 600 NASA space biology papers, with a voice agent to explore it.",
+    story: "At NASA Space Apps 2025 we built CooperGraph, a knowledge graph of more than 600 NASA space biology papers, with a voice agent to explore it.",
     started: "2025-10",
+    origin: "NASA Space Apps 2025",
     lang: "Python",
     oneLiner: "A knowledge graph of 600+ NASA space biology papers, with a voice agent to explore it.",
   },
