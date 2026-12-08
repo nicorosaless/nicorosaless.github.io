@@ -5,7 +5,7 @@ export const SITE = {
   name: "Nicolas Rosales",
   title: "Nicolas Rosales",
   description:
-    "Nicolas Rosales, AI student at UPC in Barcelona. ML systems and model training: pretraining, post-training with RL, audio models and evals.",
+    "Nicolas Rosales, Artificial Intelligence student at UPC in Barcelona. Software Engineer at Quality Chemicals, AI Engineer intern at Accenture, and joining Mango as a data science intern.",
   lang: "en",
 };
 

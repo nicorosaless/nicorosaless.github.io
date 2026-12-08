@@ -1050,22 +1050,6 @@ p {
     color: var(--color-fg-48);
 }
 
-.xp__more summary {
-    width: fit-content;
-    margin-top: 6px;
-    font-size: 13px;
-    color: var(--color-fg-48);
-    cursor: pointer;
-}
-
-.xp__more summary:hover {
-    color: var(--color-accent-text);
-}
-
-.xp__more[open] summary {
-    margin-bottom: 8px;
-}
-
 /* ── Projects: written up, after shud.in ──────────────────── */
 /* Each project is its name and a short paragraph in the first person, with the links inside the
    sentence. Same size as the body text: the words carry it, not the layout. */

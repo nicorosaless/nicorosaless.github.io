@@ -33,9 +33,8 @@ function Body({ text }) {
   ));
 }
 
-// Rail · logos · text. Used for both jobs and hackathons. `collapsible` folds each body into a
-// <details>, so the list reads as one line per item.
-export default function Timeline({ items, collapsible = false }) {
+// Rail · logos · text. Used for both jobs and hackathons.
+export default function Timeline({ items }) {
   return (
     <ol className="xp">
       {items.map((item) => (
@@ -59,15 +58,7 @@ export default function Timeline({ items, collapsible = false }) {
                 {item.links && <ResourceLinks links={item.links} title={item.title} />}
               </div>
             )}
-            {item.body &&
-              (collapsible ? (
-                <details className="xp__more">
-                  <summary>What we built</summary>
-                  <Body text={item.body} />
-                </details>
-              ) : (
-                <Body text={item.body} />
-              ))}
+            {item.body && <Body text={item.body} />}
           </div>
         </li>
       ))}

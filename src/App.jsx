@@ -163,13 +163,14 @@ function HomePage() {
         <h1 className="intro__title">Nicolas Rosales</h1>
         <div className="intro__body">
           <p>
-            I work on ML systems and model training: pretraining, post-training with RL, audio models and evals. I'm a
-            third-year Artificial Intelligence student at UPC in Barcelona.
+            I'm Nicolas, an Artificial Intelligence student at UPC in Barcelona. I was a Software Engineer at Quality
+            Chemicals, building Kora, their operations platform for regulated industries, and spent two summers as an AI
+            Engineer intern at Accenture working on agents and GraphRAG. In January I join Mango's product team as a data
+            science intern.
           </p>
           <p>
-            Before this I built products: two summers as an AI engineer intern at Accenture, on agents and GraphRAG,
-            and full-stack and agent work at Quality Chemicals, on an operations platform for regulated industries. In January I join
-            Mango as a data science intern.
+            In my free time I study whatever catches my interest in maths and machine learning, go to the gym, and also
+            enjoy wrestling, BJJ and racket sports. Right now I'm most interested in audio models.
           </p>
         </div>
       </section>
@@ -178,16 +179,6 @@ function HomePage() {
         <h2 className="section__title">Experience</h2>
         <Timeline items={jobs} />
       </section>
-
-      {latest.length > 0 && (
-        <section className="section">
-          <h2 className="section__title">Writing</h2>
-          <PostList items={latest} withDescription />
-          <a className="go-link" href={BLOG_URL}>
-            All posts →
-          </a>
-        </section>
-      )}
 
       <section className="section">
         <h2 className="section__title">Projects</h2>
@@ -199,8 +190,18 @@ function HomePage() {
 
       <section className="section">
         <h2 className="section__title">Hackathons</h2>
-        <Timeline items={hackathons} collapsible />
+        <Timeline items={hackathons} />
       </section>
+
+      {latest.length > 0 && (
+        <section className="section">
+          <h2 className="section__title">Writing</h2>
+          <PostList items={latest} withDescription />
+          <a className="go-link" href={BLOG_URL}>
+            All posts →
+          </a>
+        </section>
+      )}
     </>
   );
 }
