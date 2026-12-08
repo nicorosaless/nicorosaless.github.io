@@ -66,7 +66,7 @@ export const hackathons = [
     result: "Winner · Mango challenge",
     logos: [{ src: logo("mango.svg"), alt: "Mango" }],
     body: "At the datathon of UPC's Faculty of Mathematics and Statistics, Mango asked how many units of each garment to produce next season, from past collections and product images. We came first of 26 teams on the Kaggle leaderboard by putting the work into features rather than tuning: image embeddings compressed with PCA, aggregates by family and category, several seasons of history validated in time order, and two CatBoost models blended 60/40.",
-    links: { github: gh("nicorosaless/Mango-DatathonFME25") },
+    links: { github: gh("frozono9/Mango-DatathonFME25") },
   },
   {
     date: "Sep 2025",
@@ -161,7 +161,7 @@ export const projects = [
   },
   {
     name: "Mango demand forecast",
-    repo: "nicorosaless/Mango-DatathonFME25",
+    repo: "frozono9/Mango-DatathonFME25",
     story: "At the FME UPC Datathon, Mango asked how many units of each garment to produce next season. Our model came first of 26 teams: image embeddings compressed with PCA, several seasons of history validated in time order, and two CatBoost models blended 60/40.",
     started: "2025-11",
     origin: "FME Datathon · winner",
@@ -184,14 +184,6 @@ export const projects = [
     started: "2025-10",
     lang: "Python",
     oneLiner: "A knowledge graph of 600+ NASA space biology papers, with a voice agent to explore it.",
-  },
-  {
-    name: "pomeloGPT",
-    repo: "nicorosaless/pomeloGPT",
-    started: "2025-11",
-    origin: "Side project",
-    lang: "JavaScript",
-    oneLiner: "A local chat app with RAG, web search and an Ollama model manager.",
   },
   {
     name: "Promptlo",
