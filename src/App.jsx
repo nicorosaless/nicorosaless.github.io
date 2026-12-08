@@ -9,7 +9,6 @@ import { samePage } from "./route-change";
 const HOME_URL = import.meta.env.BASE_URL;
 const BLOG_URL = `${HOME_URL}blog/`;
 const PROJECTS_URL = `${HOME_URL}projects/`;
-const FEED_URL = `${HOME_URL}feed.xml`;
 const THEME_KEY = "theme";
 const t = { copyCode: "Copy", copied: "Copied" };
 
@@ -137,7 +136,6 @@ function Footer() {
     { label: "GitHub", href: links.github },
     { label: "LinkedIn", href: links.linkedin },
     { label: "Email", href: links.email },
-    { label: "RSS", href: FEED_URL },
   ];
   return (
     <footer className="footer">
