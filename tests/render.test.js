@@ -85,3 +85,11 @@ test("Obsidian syntax inside math is left alone", async () => {
   assert.match(html, /<mark>marked<\/mark>/);
   assert.equal(count(html, /<mark>/g), 1);
 });
+
+test("a callout without a title is labelled in the post's language", async () => {
+  const src = "> [!warning]\n> Cuidado.\n\n> [!note] Mi título\n> Texto.";
+  assert.match(await renderMarkdown(src, { lang: "es" }), /callout__title">Aviso</);
+  assert.match(await renderMarkdown(src, { lang: "en" }), /callout__title">Warning</);
+  assert.match(await renderMarkdown(src, { lang: "es" }), /callout__title">Mi título</);
+  assert.match(await renderMarkdown("> [!custom]\n> x", { lang: "es" }), /callout__title">Custom</);
+});

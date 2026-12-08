@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight, Moon, Sun } from "lucide-react";
 import { posts } from "virtual:blog";
-import { hackathons, jobs, links, models, projects } from "./data/profile";
+import { hackathons, jobs, links, projects } from "./data/profile";
 import Timeline from "./components/Timeline";
-import { ModelList, ProjectList } from "./components/Projects";
-import SoleSpaceDemo from "./components/SoleSpaceDemo";
+import { ProjectNotes } from "./components/Projects";
 import { samePage } from "./route-change";
 
 const HOME_URL = import.meta.env.BASE_URL;
@@ -24,7 +23,6 @@ export function routeFor(pathname, hash = "") {
   if (path === trim(PROJECTS_URL)) return { page: "projects" };
   const post = posts.find((p) => path === trim(postUrl(p.slug)));
   if (post) return { page: "post", post };
-  if (hash === "#solespace") return { page: "solespace" };
   const legacy = posts.find((p) => hash === `#${p.slug}`);
   if (legacy) return { page: "post", post: legacy, legacy: true };
   return { page: "home" };
@@ -179,12 +177,8 @@ function HomePage() {
       </section>
 
       <section className="section">
-        <h2 className="section__title">Models</h2>
-        <p className="section__lede">
-          Work in progress for Hugging Face: a speech model in training, an agent benchmark being built and a
-          pretraining stack with an unreleased base model. None is out yet; each gets code and a write-up when it is.
-        </p>
-        <ModelList items={models} />
+        <h2 className="section__title">Experience</h2>
+        <Timeline items={jobs} />
       </section>
 
       {latest.length > 0 && (
@@ -199,15 +193,10 @@ function HomePage() {
 
       <section className="section">
         <h2 className="section__title">Selected code</h2>
-        <ProjectList items={featured} />
+        <ProjectNotes items={featured} withMore={false} />
         <a className="go-link" href={PROJECTS_URL}>
           All projects →
         </a>
-      </section>
-
-      <section className="section">
-        <h2 className="section__title">Experience</h2>
-        <Timeline items={jobs} />
       </section>
 
       <section className="section">
@@ -223,25 +212,18 @@ function ProjectsPage() {
   useEffect(() => {
     document.title = "Projects · Nicolas Rosales";
   }, []);
-  const groups = [...new Set(projects.map((p) => p.group))];
   return (
     <>
       <section>
         <h1 className="intro__title">Projects</h1>
         <p className="page-lede">
-          Every project here links to its public GitHub repository. The models get their links when the weights are out.
+          Every project here links to its public GitHub repository.
         </p>
       </section>
       <section className="section section--tight">
-        <h2 className="section__title">Models in training</h2>
-        <ModelList items={models} />
+        <h2 className="section__title">Code</h2>
+        <ProjectNotes items={projects} />
       </section>
-      {groups.map((g) => (
-        <section key={g} className="section section--tight">
-          <h2 className="section__title">{g}</h2>
-          <ProjectList items={projects.filter((p) => p.group === g)} />
-        </section>
-      ))}
     </>
   );
 }
@@ -255,15 +237,6 @@ function BlogPage() {
       <h1 className="intro__title">Blog</h1>
       <PostList items={posts} />
     </section>
-  );
-}
-
-function SoleSpacePage() {
-  return (
-    <div>
-      <h1 className="post-title">SoleSpace</h1>
-      <SoleSpaceDemo />
-    </div>
   );
 }
 
@@ -325,8 +298,7 @@ export default function App({ path }) {
   }, []);
 
   let page;
-  if (route.page === "solespace") page = <SoleSpacePage />;
-  else if (route.page === "projects") page = <ProjectsPage />;
+  if (route.page === "projects") page = <ProjectsPage />;
   else if (route.page === "post") page = <Post post={route.post} />;
   else if (route.page === "blog") page = <BlogPage />;
   else page = <HomePage />;

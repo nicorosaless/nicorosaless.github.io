@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FileText } from "lucide-react";
+import ResourceLinks from "./ResourceLinks";
 
 // Logos come in every shape, from wide wordmarks to square marks. Sizing each one to the same
 // area (not the same height) makes them read as equally heavy. `scale` corrects marks with a lot
@@ -23,35 +23,6 @@ function Logo({ src, alt, scale = 1 }) {
   // Until it is measured the logo is hidden by a class, not an inline style, so the <noscript> rule in
   // index.html can show the prerendered logos when JavaScript never runs.
   return <img src={src} alt={alt} title={alt} onLoad={onLoad} className={size ? undefined : "is-measuring"} style={size ?? undefined} />;
-}
-
-const ICONS = {
-  devpost: { label: "Devpost", className: "icon-mask icon-mask--devpost" },
-  github: { label: "GitHub", className: "icon-mask icon-mask--github" },
-  blog: { label: "Write-up", lucide: FileText },
-};
-
-function ResourceLinks({ links, title }) {
-  return (
-    <span className="xp__links">
-      {Object.entries(links).map(([key, href]) => {
-        const icon = ICONS[key];
-        const Lucide = icon.lucide;
-        const external = !href.startsWith("/");
-        return (
-          <a
-            key={key}
-            href={href}
-            aria-label={`${title} on ${icon.label}`}
-            title={icon.label}
-            {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-          >
-            {Lucide ? <Lucide size={19} strokeWidth={1.75} aria-hidden="true" /> : <span className={icon.className} aria-hidden="true" />}
-          </a>
-        );
-      })}
-    </span>
-  );
 }
 
 function Body({ text }) {

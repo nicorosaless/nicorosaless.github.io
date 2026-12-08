@@ -10,8 +10,8 @@ test("an anchor inside a post (#fn1, #fnref1) stays on the same page", () => {
 });
 
 test("moving to another page counts as a page change", () => {
-  assert.ok(!samePage({ page: "home" }, { page: "solespace" }));
-  assert.ok(!samePage({ page: "solespace" }, { page: "home" }));
+  assert.ok(!samePage({ page: "home" }, { page: "blog" }));
+  assert.ok(!samePage({ page: "blog" }, { page: "home" }));
   assert.ok(!samePage({ page: "home" }, { ...post("maps"), legacy: true }));
   assert.ok(!samePage(post("maps"), post("guia-de-estilo")));
 });

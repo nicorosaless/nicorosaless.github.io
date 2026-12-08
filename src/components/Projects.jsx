@@ -1,64 +1,61 @@
-import { ArrowUpRight } from "lucide-react";
 import { repoUrl } from "../data/profile";
-
-const LINK_LABELS = { github: "GitHub", hf: "Hugging Face", post: "Write-up", demo: "Demo", paper: "Paper" };
+import { storyParts } from "../story";
+import ResourceLinks from "./ResourceLinks";
 
 const external = (href) => (/^https?:/.test(href) ? { target: "_blank", rel: "noreferrer" } : {});
 
-function LinkRow({ links }) {
-  const entries = Object.entries(links ?? {}).filter(([, href]) => href);
-  if (!entries.length) return null;
-  return (
-    <span className="link-row">
-      {entries.map(([key, href]) => (
-        <a key={key} href={href} {...external(href)}>
-          {LINK_LABELS[key] ?? key}
-          <ArrowUpRight size={12} strokeWidth={1.75} aria-hidden="true" />
-        </a>
-      ))}
-    </span>
+const newestFirst = (items) => [...items].sort((a, b) => b.started.localeCompare(a.started));
+
+// The same icons as the hackathons: GitHub always, the write-up when there is one.
+const iconLinks = (p) => ({ github: repoUrl(p.repo), ...(p.links?.post ? { blog: p.links.post } : {}) });
+
+function Story({ text }) {
+  return storyParts(text).map((part, i) =>
+    typeof part === "string" ? (
+      part
+    ) : (
+      <a key={i} href={part.href} {...external(part.href)}>
+        {part.text}
+      </a>
+    ),
   );
 }
 
-// Models being trained for release. Until a link exists, the row says so instead of linking.
-export function ModelList({ items }) {
+// Public code, written up the way shud.in does it: each project is its name, its links as icons and a
+// paragraph. Projects without a `story` go in a plain list at the end.
+export function ProjectNotes({ items, withMore = true }) {
+  const sorted = newestFirst(items);
+  const told = sorted.filter((p) => p.story);
+  const rest = sorted.filter((p) => !p.story);
   return (
-    <ul className="models">
-      {items.map((m) => (
-        <li key={m.name} className="model reveal">
-          <div className="model__head">
-            <h3 className="model__name">{m.name}</h3>
-            <span className="model__area">{m.area}</span>
-          </div>
-          <p className="model__text">{m.oneLiner}</p>
-          <p className="model__status">
-            <span className="status-dot" aria-hidden="true" />
-            {m.status}
-            {Object.values(m.links ?? {}).some(Boolean) ? <LinkRow links={m.links} /> : <span className="model__pending">· not released yet</span>}
-          </p>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-// Public code. Every item links to its GitHub repository first.
-export function ProjectList({ items }) {
-  return (
-    <ul className="projects">
-      {items.map((p) => (
-        <li key={p.repo} className="project reveal">
-          <a className="project__name" href={repoUrl(p.repo)} target="_blank" rel="noreferrer">
-            {p.name}
-            <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
-          </a>
-          <p className="project__text">{p.oneLiner}</p>
-          <span className="project__meta">
-            <span className="project__repo">{p.repo}</span>
-            <LinkRow links={p.links} />
-          </span>
-        </li>
-      ))}
-    </ul>
+    <>
+      <div className="pnotes">
+        {told.map((p) => (
+          <article key={p.repo} className="pnote reveal">
+            <div className="pnote__head">
+              <h3 className="pnote__name">{p.name}</h3>
+              <ResourceLinks links={iconLinks(p)} title={p.name} />
+            </div>
+            <p className="pnote__text">
+              <Story text={p.story} />
+            </p>
+          </article>
+        ))}
+      </div>
+      {withMore && rest.length > 0 && (
+        <div className="pmore reveal">
+          <p className="pmore__intro">Smaller tools I made for myself:</p>
+          <ul className="pmore__list">
+            {rest.map((p) => (
+              <li key={p.repo}>
+                <span className="pmore__name">{p.name}</span>
+                <ResourceLinks links={iconLinks(p)} title={p.name} />
+                <span className="pmore__short">{p.oneLiner}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </>
   );
 }

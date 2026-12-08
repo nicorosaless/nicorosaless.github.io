@@ -156,8 +156,7 @@ p {
     margin-bottom: 64px;
 }
 
-.site-shell--post .top-bar,
-.site-shell--solespace .top-bar {
+.site-shell--post .top-bar {
     margin-bottom: 56px;
 }
 
@@ -561,35 +560,76 @@ p {
 }
 
 /* ── Callouts (Obsidian > [!type]) ─────────────────────────── */
+/* An aside set between two hairlines, like a note in a printed book: no box, no tint. The label
+   hangs in its own column so the body keeps one left edge; its type shows in --callout-ink, on the
+   label and on the short stretch of the top rule. */
 .prose .callout {
-    padding: 14px 16px;
-    border: 1px solid var(--color-fg-12);
-    border-left: 2px solid var(--color-fg-48);
-    border-radius: 6px;
-    background: var(--color-fg-06);
-    color: var(--color-fg-72);
+    --callout-ink: var(--color-fg-48);
+    position: relative;
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    margin: 36px 0;
+    padding: 14px 0 16px;
+    border: 0;
+    border-bottom: 1px solid var(--color-fg-12);
+    font-size: 16px;
+    line-height: 27px;
+    color: var(--color-fg-82);
+}
+
+/* Top rule: one line, so the inked start and the hairline can never drift a pixel apart. */
+.prose .callout::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(to right, var(--callout-ink) 32px, var(--color-fg-12) 32px);
+}
+
+.prose .callout > * {
+    grid-column: 2;
+}
+
+.prose .callout p {
+    margin: 0 0 10px;
 }
 
 .prose .callout > :last-child {
     margin-bottom: 0;
 }
 
-.prose .callout p {
-    margin: 0 0 8px;
-}
-
-.callout__title {
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--color-fg);
+.prose .callout .callout__title {
+    grid-column: 1;
+    grid-row: 1 / span 20;
+    margin: 0;
+    padding-right: 12px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    line-height: 27px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--callout-ink);
 }
 
 .prose .callout--warning,
 .prose .callout--important,
 .prose .callout--danger,
+.prose .callout--caution,
 .prose .callout--tip {
-    border-left-color: var(--color-accent);
-    background: var(--color-accent-soft);
+    --callout-ink: var(--color-accent-text);
+}
+
+/* Narrow screens: the label sits above the body instead of beside it. */
+@media (max-width: 560px) {
+    .prose .callout {
+        display: block;
+    }
+
+    .prose .callout .callout__title {
+        margin-bottom: 2px;
+    }
 }
 
 /* ── Top bar ───────────────────────────────────────────────── */
@@ -1002,119 +1042,6 @@ p {
     margin-top: 72px;
 }
 
-.models,
-.projects {
-    display: flex;
-    flex-direction: column;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.models {
-    gap: 32px;
-}
-
-.projects {
-    gap: 24px;
-}
-
-.model__head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 4px 14px;
-}
-
-.model__name {
-    margin: 0;
-    font-size: 19px;
-    font-weight: 500;
-    line-height: 26px;
-    letter-spacing: -0.01em;
-}
-
-.model__area,
-.project__repo {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--color-fg-48);
-}
-
-.model__text,
-.project__text {
-    margin: 6px 0 0;
-    max-width: 68ch;
-    font-size: 16px;
-    line-height: 26px;
-    color: var(--color-fg-72);
-}
-
-.model__status {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 4px 8px;
-    margin: 8px 0 0;
-    font-size: 13px;
-    color: var(--color-fg);
-}
-
-.model__pending {
-    color: var(--color-fg-48);
-}
-
-.status-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--color-accent);
-}
-
-.project__name {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 17px;
-    font-weight: 500;
-    line-height: 24px;
-    border-bottom: 1px solid var(--color-fg-28);
-}
-
-.project__name:hover {
-    border-bottom-color: var(--color-accent);
-}
-
-.project__name:hover svg {
-    color: var(--color-accent-text);
-}
-
-.project__meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 4px 16px;
-    margin-top: 6px;
-}
-
-.link-row {
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: 4px 14px;
-    font-size: 13px;
-}
-
-.link-row a {
-    display: inline-flex;
-    align-items: center;
-    gap: 2px;
-    color: var(--color-fg-48);
-}
-
-.link-row a:hover {
-    color: var(--color-accent-text);
-}
-
 .post-link__desc {
     margin: 4px 0 0;
     max-width: 68ch;
@@ -1137,4 +1064,133 @@ p {
 
 .xp__more[open] summary {
     margin-bottom: 8px;
+}
+
+/* ── Projects: written up, after shud.in ──────────────────── */
+/* Each project is its name and a short paragraph in the first person, with the links inside the
+   sentence. Same size as the body text: the words carry it, not the layout. */
+.pnotes {
+    max-width: 640px;
+}
+
+.pnote + .pnote {
+    margin-top: 40px;
+}
+
+/* Name and icons on one line, with the icons pulled in so their 30px hit area does not push the line. */
+.pnote__head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0 8px;
+}
+
+.pnote__head .xp__links,
+.pmore__list .xp__links {
+    gap: 0;
+    margin: -1px 0;
+}
+
+.pnote__head .xp__links a,
+.pmore__list .xp__links a {
+    width: 28px;
+    height: 28px;
+}
+
+.pnote__name {
+    margin: 0;
+    font-size: 16px;
+    line-height: 28px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    color: var(--color-fg);
+}
+
+.pnote__text {
+    margin: 10px 0 0;
+    font-size: 16px;
+    line-height: 28px;
+    color: var(--color-fg-72);
+}
+
+.pnote__text a,
+.pmore__intro a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--color-fg-28);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.15s ease, color 0.15s ease;
+}
+
+.pnote__text a:hover,
+.pmore__intro a:hover {
+    color: var(--color-fg);
+    text-decoration-color: currentColor;
+}
+
+/* The small ones: a short rule, a sentence and a plain list of names. */
+.pmore {
+    max-width: 640px;
+    margin-top: 56px;
+}
+
+.pmore::before {
+    content: "";
+    display: block;
+    width: 48px;
+    border-top: 1px solid var(--color-fg-12);
+    margin-bottom: 28px;
+}
+
+.pmore__intro {
+    margin: 0 0 12px;
+    font-size: 16px;
+    line-height: 28px;
+    color: var(--color-fg-72);
+}
+
+.pmore__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.pmore__list li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 16px;
+    line-height: 28px;
+    color: var(--color-fg-48);
+}
+
+.pmore__list li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 12px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--color-fg-28);
+}
+
+.pmore__list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 6px;
+}
+
+.pmore__name {
+    font-weight: 600;
+    color: var(--color-fg);
+}
+
+.pmore__short {
+    flex-basis: 100%;
+}
+
+.pmore__list li + li {
+    margin-top: 10px;
 }

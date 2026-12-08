@@ -102,74 +102,58 @@ export const hackathons = [
   },
 ];
 
-// The three projects headed for Hugging Face: two models and a benchmark. A link appears only once its
-// target is public: until then the row shows its status and nothing else. No numbers before there is a source to cite.
-export const models = [
-  {
-    name: "Xerra",
-    area: "Speech · distillation",
-    oneLiner: "A Catalan text-to-speech model that runs on a desktop CPU, fine-tuned and distilled only on openly licensed Catalan data.",
-    status: "In training",
-    links: {},
-  },
-  {
-    name: "SecreBench Open",
-    area: "Agents · evals · RL",
-    oneLiner:
-      "A benchmark for agents that can take irreversible actions. A task gets in only if its reference solution passes three runs in a row and the agents built to fail it do fail: one that does nothing (unless doing nothing is the right answer) and at least two mutants, more on irreversible and prompt-injection tasks. It is the starting point for RL post-training of an agent that fits in 8 GB of VRAM.",
-    status: "In progress",
-    links: {},
-  },
-  {
-    name: "pomelo-lm",
-    area: "Pretraining · systems",
-    oneLiner:
-      "A small LLM pretraining stack written from scratch. It matches nanochat bit for bit on CPU and within run-to-run noise on GPU. Mid-training, compression and healing come next.",
-    status: "Base model trained",
-    links: {},
-  },
-];
-
 // Public code. Rule: every project listed here has a public GitHub repository (`repo`).
 // Check before adding one: gh repo view <repo> --json visibility
+// `started` is the month the repo was created (YYYY-MM); `origin` says where the project came from
+// (a hackathon, a challenge, or a side project) and is left out when it is not known; `lang` is
+// the repo's main language on GitHub. `story` is the paragraph the
+// projects page shows, first person, with [words](href) links; the GitHub link goes in an icon next
+// to the name. A project without a story goes in the short list at the end with its `oneLiner`.
 export const projects = [
   {
     name: "Muse Spark kernels",
     repo: "nicorosaless/musespark-openchallenge",
-    group: "Systems and models",
+    story: "Decode kernels for the Open Kernel Challenge 2026, timed on the judge's H200. On the full decoder layer they run 1.68× faster than SGLang.",
+    started: "2026-11",
+    origin: "Open Kernel Challenge",
+    lang: "Python",
     oneLiner: "Decode kernels for the Open Kernel Challenge 2026, timed on the judge's H200: 1.68× faster than SGLang on the full decoder layer.",
     featured: true,
   },
   {
     name: "LocalWhisper",
     repo: "nicorosaless/LocalWhisper",
-    group: "Systems and models",
+    story: "LocalWhisper is low-latency speech-to-text that runs on the Mac, from the menu bar. whisper.cpp and the other backends can be swapped at runtime.",
+    started: "2025-12",
+    origin: "Side project",
+    lang: "Swift",
     oneLiner: "Local, low-latency speech-to-text in the macOS menu bar, with whisper.cpp and other backends to pick from at runtime.",
     featured: true,
   },
   {
-    name: "SoleSpace",
-    repo: "nicorosaless/manifoldvisualizer",
-    group: "Systems and models",
-    oneLiner: "A 2D VAE latent atlas of FashionMNIST that you can walk through.",
-    links: { demo: asset("#solespace") },
-  },
-  {
     name: "eCityclic recommender",
     repo: "nicorosaless/ecityclic-recommender",
-    group: "Systems and models",
+    story: "At HackEPS 2024, eCityclic wanted to suggest the next online procedure a citizen will need at their city council. We trained a transformer on past procedure sequences across 502 types at Lleida City Council and won the challenge.",
+    started: "2024-11",
+    origin: "HackEPS · winner",
+    lang: "Jupyter",
     oneLiner: "A transformer over 502 procedure types that suggests a citizen's next procedure at Lleida City Council. Won the eCityclic challenge at HackEPS.",
   },
   {
     name: "PicSort",
     repo: "nicorosaless/PicSort",
-    group: "Systems and models",
+    started: "2025-11",
+    origin: "Side project",
+    lang: "Python",
     oneLiner: "Unsupervised image clustering with ResNet50 embeddings and HDBSCAN.",
   },
   {
     name: "MAPS",
     repo: "nicorosaless/respirahackathon2026",
-    group: "Data",
+    story: `At the Respira Hackathon 2026, AstraZeneca and CIBERES asked us to find COPD in chest CT before spirometry does. MAPS measures emphysema and the airway tree against what is expected for the same age, sex, height and smoking, and separates COPD from controls with an AUC of 0.91 on unseen patients. It won, I was invited to present it at the CIBERBBN and CIBERES scientific meeting, and I [wrote it up](${asset("maps/")}).`,
+    started: "2026-10",
+    origin: "Respira Hackathon · winner",
+    lang: "Python",
     oneLiner:
       "Lung damage before COPD from chest CT, measured against what is expected for age, sex, height and smoking. AUC 0.91 on unseen patients. Won Respira Hackathon 2026.",
     links: { post: asset("maps/") },
@@ -178,31 +162,43 @@ export const projects = [
   {
     name: "Mango demand forecast",
     repo: "nicorosaless/Mango-DatathonFME25",
-    group: "Data",
+    story: "At the FME UPC Datathon, Mango asked how many units of each garment to produce next season. Our model came first of 26 teams: image embeddings compressed with PCA, several seasons of history validated in time order, and two CatBoost models blended 60/40.",
+    started: "2025-11",
+    origin: "FME Datathon · winner",
+    lang: "Python",
     oneLiner: "First of 26 teams in the Mango challenge at the FME UPC Datathon: units to produce per garment, from past seasons and image embeddings.",
   },
   {
     name: "Ball possession from tracking",
     repo: "nicorosaless/porks-in-barca-mtah2027",
-    group: "Data",
+    story: "It works out who has the ball in every frame of automatic football tracking data. It is phase 1 of More Than a Hack 2027.",
+    started: "2026-11",
+    origin: "More Than a Hack · phase 1",
+    lang: "Python",
     oneLiner: "Who has the ball in every frame of automatic football tracking data. Phase 1 of More Than a Hack 2027.",
   },
   {
     name: "CooperGraph",
     repo: "nicorosaless/CooperGraph",
-    group: "Apps",
+    story: "CooperGraph is a knowledge graph of more than 600 NASA space biology papers, with a voice agent to explore it.",
+    started: "2025-10",
+    lang: "Python",
     oneLiner: "A knowledge graph of 600+ NASA space biology papers, with a voice agent to explore it.",
   },
   {
     name: "pomeloGPT",
     repo: "nicorosaless/pomeloGPT",
-    group: "Apps",
+    started: "2025-11",
+    origin: "Side project",
+    lang: "JavaScript",
     oneLiner: "A local chat app with RAG, web search and an Ollama model manager.",
   },
   {
     name: "Promptlo",
     repo: "nicorosaless/Promptlo.app",
-    group: "Apps",
+    started: "2025-10",
+    origin: "Side project",
+    lang: "Swift",
     oneLiner: "Rewrites the selected text in any macOS app on a hotkey, with a local Ollama model.",
   },
 ];

@@ -76,6 +76,16 @@ function preprocess(src, resolveLink) {
     .join("");
 }
 
+// Label for a callout written without a title (`> [!warning]`), in the post's language.
+// Types missing here fall back to the type name, capitalised.
+const CALLOUT_LABELS = {
+  es: { note: "Nota", info: "Info", tip: "Consejo", warning: "Aviso", caution: "Cuidado", important: "Importante", danger: "Peligro", example: "Ejemplo", quote: "Cita" },
+};
+
+function calloutLabel(kind, lang) {
+  return CALLOUT_LABELS[lang]?.[kind] ?? kind[0].toUpperCase() + kind.slice(1);
+}
+
 function calloutPlugin(md) {
   md.core.ruler.after("block", "callouts", (state) => {
     const tokens = state.tokens;
@@ -88,7 +98,7 @@ function calloutPlugin(md) {
       const kind = m[1].toLowerCase();
       tokens[i].attrSet("class", `callout callout--${kind}`);
       const title = new state.Token("html_block", "", 0);
-      title.content = `<p class="callout__title">${escapeHtml(m[2] || kind[0].toUpperCase() + kind.slice(1))}</p>\n`;
+      title.content = `<p class="callout__title">${escapeHtml(m[2] || calloutLabel(kind, state.env.lang))}</p>\n`;
       tokens.splice(i + 1, 0, title);
       inline.content = inline.content.slice(m[0].length);
       if (!inline.content.trim()) {
@@ -175,8 +185,8 @@ function createMarkdown(highlighter) {
   return md;
 }
 
-function renderChecked(md, src, resolveLink) {
-  const html = md.render(preprocess(src, resolveLink));
+function renderChecked(md, src, resolveLink, env = {}) {
+  const html = md.render(preprocess(src, resolveLink), env);
   const bad = html.match(/class="[^"]*katex-error[^"]*"[^>]*title="([^"]*)"/);
   if (bad) throw new Error(`KaTeX could not parse: ${bad[1].replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&amp;/g, "&")}`);
   return html;
@@ -231,7 +241,7 @@ export async function loadPosts({ includeDrafts = false } = {}) {
     let html;
     let image = "";
     try {
-      html = renderChecked(md, r.content, resolveLink);
+      html = renderChecked(md, r.content, resolveLink, { lang: r.lang });
       if (r.data.image) image = mediaUrl(String(r.data.image));
     } catch (err) {
       throw new Error(`${r.file}: ${err.message}`);
@@ -254,6 +264,7 @@ export async function loadPosts({ includeDrafts = false } = {}) {
 }
 
 // One-off render of a Markdown string with the same pipeline as posts (wikilinks unresolved).
-export async function renderMarkdown(src) {
-  return renderChecked(createMarkdown(await getHighlighter()), src, () => null);
+// `env.lang` sets the language of default callout labels.
+export async function renderMarkdown(src, env = {}) {
+  return renderChecked(createMarkdown(await getHighlighter()), src, () => null, env);
 }
