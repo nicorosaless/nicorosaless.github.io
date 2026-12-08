@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowUpRight, Moon, Sun } from "lucide-react";
+import { ArrowUpRight, Moon, Sun } from "lucide-react";
 import { posts } from "virtual:blog";
 import { hackathons, jobs, links, projects } from "./data/profile";
 import Timeline from "./components/Timeline";
@@ -145,8 +145,8 @@ function Footer() {
           {l.label}
         </a>
       ))}
-      <a href={links.resume} download="Nicolas Rosales Resume.pdf">
-        <ArrowDown size={13} strokeWidth={1.75} aria-hidden="true" />
+      <a href={links.resume} target="_blank" rel="noreferrer">
+        <ArrowUpRight size={13} strokeWidth={1.75} aria-hidden="true" />
         Resume
       </a>
     </footer>
