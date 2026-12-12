@@ -114,6 +114,8 @@ caption: Three seeds per issue. We excluded five of 594 episodes per condition b
 
 The filter could tell that a file existed. It had no way to tell whether the bug had anything to do with it.
 
+We ran this real-file test on an NVIDIA H100 at MareNostrum 5. We trained the two adapters on H200s on Modal, one GPU per run.
+
 ## How we taught the scout where to look
 
 We started with 2,488 issues and held out 140 for development. Each scout got the repository as it stood before the fix and four turns to explore it. We added a misleading note to a quarter of the training tasks.
@@ -202,3 +204,5 @@ The most useful thing we learned came from reading the tool calls. Even after tr
 If I were putting this scout in front of a coding agent, I’d decide which files it can read before it ever sees the issue. By the time a filter gets the answer, the scout may already have opened the file.
 
 [Full results and limitations](https://github.com/nicorosaless/halo/blob/scout-ft-hf/competition/scout/writeup.md) · [Reproduce the evaluation](https://github.com/nicorosaless/halo/blob/scout-ft-hf/competition/scout/reproduce.md)
+
+I also worked on [Diuclar at Aina Hack 2026](/diuclar/), where we fine-tuned Salamandra to answer phone calls in Catalan.
