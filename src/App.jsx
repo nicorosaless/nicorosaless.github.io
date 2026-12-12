@@ -250,6 +250,16 @@ function Post({ post }) {
   useEffect(() => {
     const body = bodyRef.current;
     async function onClick(event) {
+      // An embedded deck (```slides block): the button puts its frame on the whole screen.
+      const full = event.target.closest("[data-fullscreen]");
+      if (full) {
+        const frame = full.closest(".slides")?.querySelector(".slides__frame");
+        if (document.fullscreenElement) document.exitFullscreen();
+        else (frame?.requestFullscreen ?? frame?.webkitRequestFullscreen)?.call(frame)?.catch?.(() => {});
+        // Arrow keys should move the slides, so the deck gets the focus.
+        frame?.querySelector("iframe")?.focus();
+        return;
+      }
       const button = event.target.closest("[data-copy]");
       if (!button) return;
       const code = button.closest(".code")?.querySelector("pre")?.innerText ?? "";

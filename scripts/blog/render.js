@@ -13,6 +13,7 @@ import {
   transformerNotationHighlight,
   transformerNotationFocus,
 } from "@shikijs/transformers";
+import { parse as parseYaml } from "yaml";
 import { renderChart } from "./charts.js";
 
 export const POSTS_DIR = "content/posts";
@@ -52,6 +53,35 @@ const isAudio = (file) => AUDIO_EXT.has(extname(file.trim().split(/[?#]/)[0]).to
 // Inline <audio> player. A <span> so it stays valid inside a paragraph; consecutive players stack.
 const audioPlayer = (src, label) =>
   `<span class="audio">${label ? `<span class="audio__label">${escapeHtml(label)}</span>` : ""}<audio controls preload="none" src="${escapeHtml(src)}"></audio></span>`;
+
+// ```slides block: a deck that lives under public/ (its own index.html), embedded in the post with
+// a fullscreen button and a link to open it. YAML keys: `src` (site path), `title`, `ratio` (16/9).
+const SLIDES_LABELS = {
+  es: { full: "Pantalla completa", open: "Abrir en otra pestaña" },
+  en: { full: "Full screen", open: "Open in a new tab" },
+};
+function renderSlides(code, lang) {
+  const { src, title, ratio = "16/9" } = parseYaml(code) ?? {};
+  if (!title) throw new Error("slides block needs a `title`");
+  if (typeof src !== "string" || !/^\/[\w./-]*\/$/.test(src)) {
+    throw new Error("slides `src` must be a path on this site that ends in a slash, like /maps/slides/");
+  }
+  const index = join("public", src, "index.html");
+  if (!existsSync(index)) throw new Error(`slides deck not found: ${index}`);
+  if (!/^\d+\/\d+$/.test(String(ratio))) throw new Error("slides `ratio` must look like 16/9");
+  const t = SLIDES_LABELS[lang] ?? SLIDES_LABELS.en;
+  const name = escapeHtml(String(title));
+  return (
+    `<figure class="slides" style="--slides-ratio:${ratio}">` +
+    `<div class="slides__frame"><iframe src="${src}" title="${name}" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div>` +
+    `<figcaption class="slides__bar"><span class="slides__title">${name}</span>` +
+    `<a class="slides__open" href="${src}" target="_blank" rel="noreferrer" aria-label="${t.open}" title="${t.open}">` +
+    `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>` +
+    `<button type="button" class="slides__full" data-fullscreen aria-label="${t.full}" title="${t.full}">` +
+    `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5M4 4l6 6M20 4l-6 6M4 20l6-6M20 20l-6-6"/></svg></button>` +
+    `</figcaption></figure>\n`
+  );
+}
 
 // Obsidian-only syntax that markdown-it doesn't know. Code spans, fences and math are left untouched.
 function preprocess(src, resolveLink) {
@@ -117,11 +147,13 @@ function createMarkdown(highlighter) {
   md.use(markdownItKatex, { throwOnError: false, output: "htmlAndMathml" });
   md.use(markdownItFootnote);
 
-  md.renderer.rules.fence = (tokens, idx) => {
+  md.renderer.rules.fence = (tokens, idx, _opts, env) => {
     const token = tokens[idx];
     const [rawLang = "", ...rest] = token.info.trim().split(/\s+/);
     const meta = rest.join(" ");
     const code = token.content.replace(/\n$/, "");
+
+    if (rawLang === "slides") return renderSlides(code, env?.lang);
 
     if (rawLang === "chart") {
       try {

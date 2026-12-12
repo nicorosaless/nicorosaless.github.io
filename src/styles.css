@@ -511,6 +511,88 @@ p {
     padding: 4px 0;
 }
 
+/* ── Slides (```slides blocks: a deck under public/, embedded) ─ */
+.slides {
+    margin: 36px 0;
+    border: 1px solid var(--color-fg-12);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--color-bg);
+}
+
+/* Wider than the text column on screens that have the room. */
+@media (min-width: 1160px) {
+    .slides {
+        margin-left: -120px;
+        margin-right: -120px;
+    }
+}
+
+.slides__frame {
+    aspect-ratio: var(--slides-ratio, 16/9);
+    background: #fff;
+}
+
+.slides__frame iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.slides__frame:fullscreen {
+    aspect-ratio: auto;
+}
+
+.slides__bar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 38px;
+    padding: 0 6px 0 14px;
+    border-top: 1px solid var(--color-fg-12);
+    font-size: 13px;
+    color: var(--color-fg-48);
+}
+
+.slides__title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.prose .slides__open,
+.slides__full {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    color: var(--color-fg-48);
+    cursor: pointer;
+}
+
+.prose .slides__open:hover,
+.slides__full:hover {
+    background: var(--color-fg-12);
+    color: var(--color-fg);
+}
+
+.slides__bar svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
 /* ── Audio (![[clip.mp3|label]]) ───────────────────────────── */
 .prose .audio {
     display: flex;

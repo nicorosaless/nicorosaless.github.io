@@ -80,6 +80,35 @@ test("a missing media file fails the build", async () => {
   await assert.rejects(() => renderMarkdown("![x](no-such-image.png)"), /media file not found/);
 });
 
+test("a slides block embeds the deck with a fullscreen button and a link to open it", async () => {
+  const src = "```slides\nsrc: /maps/slides/\ntitle: Diapositivas de MAPS\nratio: 16/10\n```";
+  const html = await renderMarkdown(src, { lang: "es" });
+  assert.match(html, /<figure class="slides" style="--slides-ratio:16\/10">/);
+  assert.match(html, /<iframe src="\/maps\/slides\/" title="Diapositivas de MAPS" loading="lazy" allow="fullscreen" allowfullscreen><\/iframe>/);
+  assert.match(html, /<button type="button" class="slides__full" data-fullscreen aria-label="Pantalla completa"/);
+  assert.match(html, /<a class="slides__open" href="\/maps\/slides\/" target="_blank" rel="noreferrer"/);
+  assert.match(await renderMarkdown(src, { lang: "en" }), /aria-label="Full screen"/);
+  assert.match(await renderMarkdown("```slides\nsrc: /maps/slides/\ntitle: MAPS\n```"), /--slides-ratio:16\/9/, "16/9 by default");
+});
+
+test("a slides block that points at a missing deck fails the build", async () => {
+  await assert.rejects(() => renderMarkdown("```slides\nsrc: /no-such-deck/\ntitle: x\n```"), /slides deck not found: public\/no-such-deck\/index\.html/);
+  await assert.rejects(() => renderMarkdown("```slides\nsrc: https://example.com/deck/\ntitle: x\n```"), /slides `src` must be a path on this site/);
+  await assert.rejects(() => renderMarkdown("```slides\nsrc: /maps/slides/\n```"), /slides block needs a `title`/);
+});
+
+test("the hackathon write-ups embed their slides", async () => {
+  const posts = await loadPosts();
+  for (const [slug, deck] of [["maps", "/maps/slides/"], ["diuclar", "/diuclar/slides/"]]) {
+    const post = posts.find((p) => p.slug === slug);
+    assert.ok(post, `${slug} should be published`);
+    for (const [lang, text] of Object.entries(post.translations)) {
+      assert.match(text.html, new RegExp(`<iframe src="${deck}"`), `${slug} (${lang})`);
+    }
+    assert.deepEqual(Object.keys(post.translations).sort(), ["en", "es"], `${slug} has both languages`);
+  }
+});
+
 test("Obsidian syntax inside math is left alone", async () => {
   const html = await renderMarkdown("$a == b$ and ==marked==");
   assert.match(html, /<mark>marked<\/mark>/);

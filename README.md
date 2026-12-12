@@ -59,6 +59,7 @@ ejemplo de cada cosa. Resumen:
 | Audio | `![[clip.mp3\|Xerra v4s]]` o `![Xerra v4s](clip.mp3)`, uno por línea |
 | Nota al pie | `texto[^1]` y, en cualquier sitio, `[^1]: fuente` |
 | Gráfica | bloque ` ```chart ` con YAML: `line`, `bar`, `hbar`, `scatter` |
+| Diapositivas | bloque ` ```slides ` con YAML: `src` (carpeta bajo `public/`, con su `index.html`), `title`, `ratio` |
 | Código | bloque con lenguaje; `title="f.py"`, `{2-3}`, `// [!code ++]` |
 | Callout | `> [!note] Título` |
 | Enlace a otro post | `[[slug\|texto]]` |

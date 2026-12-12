@@ -7,7 +7,7 @@
 // stalls, so its links are reported as unchecked instead of failing the run.
 import { existsSync, statSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
-import { join, relative, resolve } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 
 const DIST = resolve("dist");
 const SITE = "https://nicorosaless.github.io";
@@ -55,8 +55,9 @@ for (const file of files) {
     } else if (url.startsWith("/")) {
       if (internalTarget(url) === false) broken.push(`${where}: ${url}`);
     } else {
-      // Relative URLs: none expected outside the slides export.
-      broken.push(`${where}: relative URL ${url}`);
+      // Relative URLs (a deck's own media) resolve against the page's folder.
+      const target = "/" + relative(DIST, join(dirname(file), url));
+      if (internalTarget(target) === false) broken.push(`${where}: ${url}`);
     }
   }
 }

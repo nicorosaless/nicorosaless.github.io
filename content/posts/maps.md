@@ -12,4 +12,9 @@ Los datos eran los de la cohorte EARLY COPD: 86 fumadores y exfumadores de 35 a 
 
 Nuestra propuesta, MAPS, ganó el reto. Mide en la TC el enfisema y cuánto árbol bronquial se ve, compara cada medida con lo esperado para alguien de la misma edad, sexo, talla y tabaco, y señala a quién, sin obstrucción, ya tiene una TC parecida a la de la EPOC.
 
-[Ver las diapositivas](/maps/slides/) · [Código en GitHub](https://github.com/nicorosaless/respirahackathon2026)
+```slides
+src: /maps/slides/
+title: Diapositivas de MAPS
+```
+
+[Código en GitHub](https://github.com/nicorosaless/respirahackathon2026)

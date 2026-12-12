@@ -12,4 +12,9 @@ The data came from the EARLY COPD cohort: 86 current and former smokers aged 35 
 
 Our project, MAPS, won the challenge. It measures emphysema and how much of the airway tree is visible on the CT, compares each measure with what is expected for someone of the same age, sex, height and smoking history, and flags who, without obstruction, already has a CT that looks like COPD.
 
-[See the slides (in Spanish)](/maps/slides/) · [Code on GitHub](https://github.com/nicorosaless/respirahackathon2026)
+```slides
+src: /maps/slides/
+title: MAPS slides (in Spanish)
+```
+
+[Code on GitHub](https://github.com/nicorosaless/respirahackathon2026)

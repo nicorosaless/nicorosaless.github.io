@@ -55,6 +55,15 @@ Un reproductor por línea. Sirve el embed de Obsidian con etiqueta tras la barra
 
 Los ficheros van en `public/posts-media/`. Si falta uno, el build falla.
 
+## Diapositivas
+
+Un deck que vive en `public/` (una carpeta con su `index.html`) se incrusta con un bloque `slides`. Lleva un botón de pantalla completa y un enlace para abrirlo aparte. `ratio` es opcional (16/9 por defecto). Si la carpeta no existe, el build falla.
+
+```slides
+src: /maps/slides/
+title: Diapositivas de MAPS
+```
+
 ## Notas al pie
 
 Cada cifra lleva su fuente[^fuente]. Las notas se numeran solas y se juntan al final del post[^dos].
