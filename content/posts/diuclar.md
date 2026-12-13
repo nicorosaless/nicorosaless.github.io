@@ -19,4 +19,4 @@ src: /diuclar/slides/
 title: Diapositivas de Diuclar (en catalán)
 ```
 
-Lo hicimos Hugo Juanola, Alex Latorre, Robert Ostrozhinskiy y yo. [Código en GitHub](https://github.com/frozono9/Diuclar-Ainahack2026)
+Lo hicimos Hugo Juanola, Alex Latorre, Robert Ostrozhinskiy y yo. [Código en GitHub](https://github.com/nicorosaless/diuclar)

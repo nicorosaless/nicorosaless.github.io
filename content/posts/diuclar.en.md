@@ -19,4 +19,4 @@ src: /diuclar/slides/
 title: Diuclar slides (in Catalan)
 ```
 
-We were Hugo Juanola, Alex Latorre, Robert Ostrozhinskiy and me. [Code on GitHub](https://github.com/frozono9/Diuclar-Ainahack2026)
+We were Hugo Juanola, Alex Latorre, Robert Ostrozhinskiy and me. [Code on GitHub](https://github.com/nicorosaless/diuclar)
