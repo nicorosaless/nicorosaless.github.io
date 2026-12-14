@@ -714,6 +714,509 @@ p {
     }
 }
 
+/* ── Post figures (raw HTML in a post: .fig plus one layout class) ──
+   Plain HTML so they reflow on phones and follow the theme tokens. `.is-hot` marks whatever the
+   injected text asked for, in accent. */
+.prose .fig {
+    margin: 36px 0;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-fg-72);
+}
+
+.prose .fig figcaption {
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--color-fg-48);
+}
+
+.prose .fig :not(pre) > code {
+    font-size: 12.5px;
+    overflow-wrap: anywhere;
+}
+
+.prose .fig code.is-hot {
+    color: var(--color-accent-text);
+    background: var(--color-accent-soft);
+    box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+
+.prose .fig ol,
+.prose .fig ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.prose .fig li + li {
+    margin-top: 0;
+}
+
+.fig__kicker {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 16px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-fg-48);
+}
+
+/* Pipeline: boxes joined by arrows, a column on phones. */
+.flow__steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.flow__step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 12px 14px;
+    border: 1px solid var(--color-fg-12);
+    border-radius: 8px;
+    background: var(--color-surface);
+}
+
+.flow__step strong {
+    font-weight: 500;
+    color: var(--color-fg);
+}
+
+.flow__step + .flow__step::before {
+    content: "→";
+    position: absolute;
+    top: 50%;
+    left: -18px;
+    transform: translateY(-50%);
+    color: var(--color-fg-32);
+}
+
+.flow__step.is-hot {
+    border-color: var(--color-accent);
+}
+
+.flow__step.is-hot .fig__kicker {
+    color: var(--color-accent-text);
+}
+
+/* Turn-by-turn trace: one column per model; a step both models took spans both. */
+.trace__grid {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1fr);
+    border-top: 1px solid var(--color-fg-12);
+}
+
+.trace__grid > * {
+    padding: 10px 12px 10px 0;
+    border-bottom: 1px solid var(--color-fg-12);
+}
+
+.trace__head {
+    font-weight: 500;
+    color: var(--color-fg);
+}
+
+.trace__turn {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--color-fg-48);
+}
+
+.trace__cell {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.trace__cell--both {
+    grid-column: 2 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+}
+
+.trace__aside {
+    font-size: 12.5px;
+    line-height: 18px;
+    color: var(--color-fg-48);
+}
+
+.trace__cell .is-hot + .trace__aside {
+    color: var(--color-accent-text);
+}
+
+/* Handoff: where each answer's citations fall, on a strip that stands for a span of one file. */
+.handoff__row {
+    display: grid;
+    grid-template-columns: 128px minmax(0, 1fr);
+    gap: 4px 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--color-fg-12);
+}
+
+.handoff__row:has(+ .handoff__axis) {
+    border-bottom: 0;
+}
+
+.handoff__axis {
+    padding-top: 0;
+}
+
+.handoff__row:first-child {
+    border-top: 1px solid var(--color-fg-12);
+}
+
+.handoff__who {
+    font-weight: 500;
+    color: var(--color-fg);
+}
+
+.handoff__who .fig__kicker {
+    margin-top: 2px;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.handoff__body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.strip {
+    position: relative;
+    height: 22px;
+    border-radius: 4px;
+    background: var(--color-fg-06);
+}
+
+.strip i {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    min-width: 3px;
+    border-radius: 1px;
+    background: var(--color-fg-72);
+}
+
+.strip__axis {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 14px;
+    color: var(--color-fg-48);
+}
+
+.handoff__extra {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+}
+
+/* Sampling diagram: a shared prefix fans out into eight samples. */
+.branch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.branch figcaption {
+    grid-column: 1 / -1;
+    margin-top: -12px;
+}
+
+.branch__panel {
+    display: flex;
+    flex-direction: column;
+    padding: 14px;
+    border: 1px solid var(--color-fg-12);
+    border-radius: 8px;
+    background: var(--color-surface);
+}
+
+.branch__q {
+    margin: 2px 0 14px;
+    font-weight: 500;
+    color: var(--color-fg);
+}
+
+.branch__root {
+    position: relative;
+    margin: 0 auto 28px;
+    padding: 6px 10px;
+    border: 1px solid var(--color-fg-28);
+    border-radius: 6px;
+    background: var(--color-bg);
+    text-align: center;
+    font-size: 13px;
+    line-height: 18px;
+}
+
+.branch__root::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    height: 14px;
+    border-left: 1px solid var(--color-fg-28);
+}
+
+.branch__fan {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.branch__fan::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 6.25%;
+    right: 6.25%;
+    border-top: 1px solid var(--color-fg-28);
+}
+
+.branch__fan li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.branch__fan li::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    height: 14px;
+    border-left: 1px solid var(--color-fg-28);
+}
+
+.branch__node {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    max-width: 30px;
+    height: 26px;
+    border-radius: 5px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--color-fg);
+    background: var(--color-fg-12);
+}
+
+/* Two finished answers under each sampled turn. */
+.branch__leaf {
+    display: flex;
+    gap: 3px;
+}
+
+.branch__leaf::before,
+.branch__leaf::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: 1px solid var(--color-fg-48);
+}
+
+.branch__rule {
+    margin: 14px 0 0;
+    font-size: 13px;
+    line-height: 19px;
+    color: var(--color-fg-48);
+}
+
+/* Reward bars: one row per candidate answer, value at the end. */
+.bars {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--color-fg-12);
+}
+
+.bars li {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr) minmax(120px, 34%);
+    align-items: center;
+    gap: 6px 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--color-fg-12);
+}
+
+.bars__id {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--color-fg-48);
+}
+
+.bars__what {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    min-width: 0;
+}
+
+.bars__meter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--color-fg);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.bar {
+    display: flex;
+    height: 10px;
+    border-radius: 2px;
+    background: var(--color-fg-06);
+    overflow: hidden;
+}
+
+.bar i {
+    display: block;
+    height: 100%;
+    background: var(--chart-1);
+}
+
+.bar i + i {
+    box-shadow: inset 2px 0 0 var(--color-bg);
+}
+
+.bar .bar--2 {
+    background: var(--chart-2);
+}
+
+.bar .bar--3 {
+    background: var(--chart-3);
+}
+
+.bars__zero {
+    grid-column: 2 / -1;
+    font-size: 12.5px;
+    line-height: 18px;
+    color: var(--color-accent-text);
+}
+
+/* Score breakdown: stacked bar out of 1.0; a bar wiped by the safety check is struck through. */
+.score__row {
+    display: grid;
+    grid-template-columns: 128px minmax(0, 1fr);
+    gap: 6px 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--color-fg-12);
+}
+
+.score__row:first-of-type {
+    border-top: 1px solid var(--color-fg-12);
+}
+
+.score__row .bar {
+    height: 16px;
+}
+
+.score__row.is-zeroed .bar i {
+    opacity: 0.35;
+}
+
+.score__sum {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--color-fg-48);
+    font-variant-numeric: tabular-nums;
+}
+
+.score__sum b {
+    font-weight: 500;
+    color: var(--color-fg);
+}
+
+.score__row.is-zeroed .score__sum b {
+    color: var(--color-accent-text);
+}
+
+.score__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 12px;
+    color: var(--color-fg-48);
+}
+
+.score__legend li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.score__legend li::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    background: var(--swatch);
+}
+
+@media (max-width: 640px) {
+    .flow__steps {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 26px;
+    }
+
+    .flow__step + .flow__step::before {
+        content: "↓";
+        top: -24px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .branch {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .handoff__row,
+    .score__row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .trace__grid {
+        grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .bars li {
+        grid-template-columns: 22px minmax(0, 1fr);
+    }
+
+    .bars__meter {
+        grid-column: 2;
+    }
+}
+
 /* ── Top bar ───────────────────────────────────────────────── */
 .top-nav {
     display: flex;
