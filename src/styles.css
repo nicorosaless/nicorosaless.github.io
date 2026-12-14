@@ -1119,6 +1119,36 @@ p {
     color: var(--color-accent-text);
 }
 
+.bars--adv li {
+    grid-template-columns: minmax(0, 1fr) minmax(120px, 30%) 48px;
+}
+
+.bars--adv .bars__head {
+    padding: 0 0 6px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 16px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-fg-48);
+}
+
+.bars__head span:not(:first-child) {
+    text-align: right;
+}
+
+.bars__adv {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-align: right;
+    color: var(--color-fg);
+    font-variant-numeric: tabular-nums;
+}
+
+.bars__adv.is-down {
+    color: var(--color-accent-text);
+}
+
 /* Score breakdown: stacked bar out of 1.0; a bar wiped by the safety check is struck through. */
 .score__row {
     display: grid;
@@ -1214,6 +1244,22 @@ p {
 
     .bars__meter {
         grid-column: 2;
+    }
+
+    .bars--adv li {
+        grid-template-columns: minmax(0, 1fr) 48px;
+    }
+
+    .bars--adv .bars__what {
+        grid-column: 1 / -1;
+    }
+
+    .bars--adv .bars__meter {
+        grid-column: 1;
+    }
+
+    .bars--adv .bars__head span:nth-child(2) {
+        display: none;
     }
 }
 
