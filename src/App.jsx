@@ -4,6 +4,7 @@ import { posts } from "virtual:blog";
 import { hackathons, jobs, links, projects } from "./data/profile";
 import Timeline from "./components/Timeline";
 import { ProjectNotes } from "./components/Projects";
+import { PostLinks, PostRail, PostToc } from "./components/PostNav";
 import { samePage } from "./route-change";
 
 const HOME_URL = import.meta.env.BASE_URL;
@@ -279,10 +280,13 @@ function Post({ post }) {
   return (
     <article lang={postLang(post)}>
       <p className="post-meta">
-        {formatDate(text.date)} · {text.minutes} min read
+        {formatDate(text.date)}
         {text.draft && <span className="draft-badge">draft</span>}
       </p>
       <h1 className="post-title">{text.title}</h1>
+      <PostLinks links={text.links} />
+      <PostToc toc={text.toc} lang={postLang(post)} />
+      <PostRail toc={text.toc} lang={postLang(post)} />
       <div className="prose" ref={bodyRef} dangerouslySetInnerHTML={{ __html: text.html }} />
     </article>
   );

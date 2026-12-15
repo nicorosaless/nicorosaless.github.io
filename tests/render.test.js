@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { loadPosts, renderMarkdown } from "../scripts/blog/render.js";
+import { loadPosts, parseLinks, renderMarkdown } from "../scripts/blog/render.js";
 
 const count = (html, re) => (html.match(re) ?? []).length;
 
@@ -121,4 +121,28 @@ test("a callout without a title is labelled in the post's language", async () =>
   assert.match(await renderMarkdown(src, { lang: "en" }), /callout__title">Warning</);
   assert.match(await renderMarkdown(src, { lang: "es" }), /callout__title">Mi título</);
   assert.match(await renderMarkdown("> [!custom]\n> x", { lang: "es" }), /callout__title">Custom</);
+});
+
+test("h2 and h3 headings become the post's contents, with the ids the HTML uses", async () => {
+  const posts = await loadPosts();
+  const halo = posts.find((p) => p.slug === "halo-scout").translations.en;
+  assert.ok(halo.toc.length >= 8);
+  assert.ok(halo.toc.every((h) => [2, 3].includes(h.level) && h.text && halo.html.includes(`id="${h.id}"`)));
+  assert.deepEqual(halo.toc.find((h) => h.level === 3), { id: "learning-from-a-group", level: 3, text: "Learning from a group" });
+  assert.deepEqual(posts.find((p) => p.slug === "maps").translations.en.toc, [], "a post without headings has no contents");
+});
+
+test("the frontmatter links only GitHub and Hugging Face, with real URLs", () => {
+  assert.deepEqual(parseLinks({ github: "https://github.com/someone/repo", title: "x" }), { github: "https://github.com/someone/repo" });
+  assert.deepEqual(parseLinks({}), {});
+  assert.throws(() => parseLinks({ github: "https://gitlab.com/x/y" }), /`github` must be a https:\/\/github\.com\/ URL/);
+  assert.throws(() => parseLinks({ huggingface: "huggingface.co/x" }), /`huggingface` must be/);
+});
+
+test("every published post links its code", async () => {
+  for (const post of await loadPosts()) {
+    for (const [lang, t] of Object.entries(post.translations)) {
+      assert.ok(t.links.github, `${post.slug} (${lang})`);
+    }
+  }
 });

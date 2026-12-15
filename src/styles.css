@@ -185,6 +185,156 @@ p {
     text-wrap: pretty;
 }
 
+/* ── Post links, contents and side rail (components/PostNav) ── */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+.post-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin: -8px 0 32px;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.post-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--color-fg-72);
+}
+
+.post-links a:hover {
+    color: var(--color-fg);
+}
+
+.post-links .icon-mask {
+    width: 16px;
+    height: 16px;
+}
+
+.post-toc {
+    margin: 0 0 40px;
+    font-size: 15px;
+    line-height: 24px;
+}
+
+.post-toc ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.post-toc a {
+    color: var(--color-fg-72);
+}
+
+.post-toc a:hover {
+    color: var(--color-fg);
+}
+
+/* Wide screens only: below this there is no gutter for it and the contents block does the job. */
+.post-rail {
+    display: none;
+}
+
+@media (min-width: 1100px) {
+    .post-rail {
+        position: fixed;
+        top: 50%;
+        left: 20px;
+        z-index: 10;
+        display: block;
+        max-height: 80vh;
+        padding: 10px 12px;
+        overflow-y: auto;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        transform: translateY(-50%);
+        scrollbar-width: none;
+        transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .post-rail ol {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .post-rail a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 22px;
+        color: var(--color-fg-48);
+    }
+
+    /* A fixed slot, so the current dash can grow without pushing its label. */
+    .post-rail__dash {
+        flex: none;
+        width: 22px;
+    }
+
+    .post-rail__dash::before {
+        content: "";
+        display: block;
+        width: 16px;
+        height: 2px;
+        border-radius: 1px;
+        background: var(--color-fg-28);
+        transition: width 0.15s, background-color 0.15s;
+    }
+
+    .post-rail__item--h3 .post-rail__dash::before {
+        width: 10px;
+    }
+
+    .post-rail a[aria-current] .post-rail__dash::before {
+        width: 22px;
+        background: var(--color-accent);
+    }
+
+    .post-rail a:hover .post-rail__dash::before {
+        background: var(--color-fg);
+    }
+
+    /* Names stay out of the layout until the rail opens. */
+    .post-rail__label {
+        display: none;
+        max-width: 260px;
+        font-size: 13px;
+        line-height: 18px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .post-rail__item--h3 .post-rail__label {
+        padding-left: 12px;
+    }
+
+    .post-rail:hover,
+    .post-rail:focus-within {
+        border-color: var(--color-fg-12);
+        background: var(--color-bg);
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+    }
+
+    .post-rail:hover .post-rail__label,
+    .post-rail:focus-within .post-rail__label {
+        display: block;
+    }
+
+    .post-rail a:hover,
+    .post-rail a[aria-current] {
+        color: var(--color-fg);
+    }
+}
+
 /* ── Prose (rendered Markdown) ─────────────────────────────── */
 .prose {
     font-size: 17px;
@@ -1542,6 +1692,10 @@ p {
 
 .icon-mask--github {
     --icon: url("/logos/hack/github.svg");
+}
+
+.icon-mask--huggingface {
+    --icon: url("/logos/huggingface.svg");
 }
 
 .reveal {

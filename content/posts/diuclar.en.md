@@ -3,6 +3,7 @@ title: "Diuclar: a voice agent for the 012 line"
 date: 2026-12-12
 description: "What we built at Aina Hack 2026: an agent that answers the phone in Catalan with Salamandra, and how we measured whether it works."
 lang: en
+github: "https://github.com/nicorosaless/diuclar"
 draft: false
 ---
 
@@ -19,4 +20,4 @@ src: /diuclar/slides/
 title: Diuclar slides (in Catalan)
 ```
 
-We were Hugo Juanola, Alex Latorre, Robert Ostrozhinskiy and me. [Code on GitHub](https://github.com/nicorosaless/diuclar)
+We were Hugo Juanola, Alex Latorre, Robert Ostrozhinskiy and me.

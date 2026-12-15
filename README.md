@@ -64,14 +64,25 @@ ejemplo de cada cosa. Resumen:
 | Callout | `> [!note] Título` |
 | Enlace a otro post | `[[slug\|texto]]` |
 | Imagen de previsualización | `image: figura.png` en el frontmatter (de `public/posts-media/`) |
+| Enlaces del post | `github:` y `huggingface:` en el frontmatter (ver abajo) |
 
-Las gráficas aceptan barras de error (`error: [0.05, [0.3, 0.7], null]`),
-escala logarítmica (`x_log`, `y_log`), líneas de referencia
-(`ref_line: { value: 0.5, label: chance }`) y, en `hbar`, `show_values: true`.
-La lista completa de claves está al principio de `scripts/blog/charts.js`.
+### Enlaces e índice
 
-Para el audio, MP3 o M4A funcionan en todos los navegadores, también en Safari
-de iPhone. Un clip de 5 a 10 segundos a 64 kbps pesa menos de 100 KB.
+Bajo el título, el post lleva como mucho dos enlaces con icono: su repo y su
+página de Hugging Face (modelo, dataset o Space). Van en el frontmatter:
+
+```yaml
+github: "https://github.com/nicorosaless/halo/tree/scout-ft-hf"
+huggingface: "https://huggingface.co/collections/nicorosales/halo-scout"
+```
+
+Todo post publicado lleva `github:`. El resto de enlaces (otros modelos,
+datos, issues, documentación) van en el texto, en la frase que los usa.
+
+El índice sale solo: con dos o más `##`, el post empieza con la lista de sus
+secciones y, en pantallas anchas, una barra de rayas a la izquierda (una por
+`##` y `###`) marca la sección que se está leyendo y despliega los títulos al
+pasar el ratón.
 
 ## Cómo funciona
 

@@ -3,6 +3,7 @@ title: "MAPS: lung damage in early COPD"
 date: 2026-10-03
 description: "How we won the pre-COPD challenge at Respira Hackathon 2026 by measuring emphysema and the airway tree on CT."
 lang: en
+github: "https://github.com/nicorosaless/respirahackathon2026"
 draft: false
 ---
 
@@ -16,5 +17,3 @@ Our project, MAPS, won the challenge. It measures emphysema and how much of the 
 src: /maps/slides/
 title: MAPS slides (in Spanish)
 ```
-
-[Code on GitHub](https://github.com/nicorosaless/respirahackathon2026)

@@ -3,6 +3,7 @@ title: "MAPS: daño pulmonar en la EPOC precoz"
 date: 2026-10-03
 description: "Cómo ganamos el reto de pre-EPOC de la Respira Hackathon 2026 midiendo enfisema y árbol bronquial en TC."
 lang: es
+github: "https://github.com/nicorosaless/respirahackathon2026"
 draft: false
 ---
 
@@ -16,5 +17,3 @@ Nuestra propuesta, MAPS, ganó el reto. Mide en la TC el enfisema y cuánto árb
 src: /maps/slides/
 title: Diapositivas de MAPS
 ```
-
-[Código en GitHub](https://github.com/nicorosaless/respirahackathon2026)

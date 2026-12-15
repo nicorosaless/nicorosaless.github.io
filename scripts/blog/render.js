@@ -83,6 +83,29 @@ function renderSlides(code, lang) {
   );
 }
 
+// Plain text of a heading for the contents list: code spans keep their text, markup is dropped.
+const headingText = (inline) =>
+  (inline.children ?? [])
+    .filter((c) => c.type === "text" || c.type === "code_inline")
+    .map((c) => c.content)
+    .join("")
+    .trim();
+
+// `github:` and `huggingface:` in the frontmatter: the post's repo and its Hugging Face page (model,
+// dataset or Space), shown as two icon links under the title. Every other link goes in the text.
+const LINK_HOSTS = { github: "github.com", huggingface: "huggingface.co" };
+
+export function parseLinks(data) {
+  const links = {};
+  for (const [key, host] of Object.entries(LINK_HOSTS)) {
+    const url = data[key];
+    if (url == null) continue;
+    if (typeof url !== "string" || !url.startsWith(`https://${host}/`)) throw new Error(`\`${key}\` must be a https://${host}/ URL`);
+    links[key] = url;
+  }
+  return links;
+}
+
 // Obsidian-only syntax that markdown-it doesn't know. Code spans, fences and math are left untouched.
 function preprocess(src, resolveLink) {
   return src
@@ -181,16 +204,23 @@ function createMarkdown(highlighter) {
     return `<figure class="code"><figcaption class="code__bar"><span class="code__label">${escapeHtml(label)}</span><button type="button" class="code__copy" data-copy>Copy</button></figcaption>${html}</figure>\n`;
   };
 
+  // Every heading gets an id; h2 and h3 also go to env.toc, which feeds the post's contents and side rail.
   const ids = new Map();
   md.core.ruler.push("heading_ids", (state) => {
     ids.clear();
+    const toc = [];
     state.tokens.forEach((t, i) => {
       if (t.type !== "heading_open") return;
-      const base = slugify(state.tokens[i + 1].content) || "section";
+      const inline = state.tokens[i + 1];
+      const base = slugify(inline.content) || "section";
       const n = ids.get(base) ?? 0;
       ids.set(base, n + 1);
-      t.attrSet("id", n ? `${base}-${n}` : base);
+      const id = n ? `${base}-${n}` : base;
+      t.attrSet("id", id);
+      const level = Number(t.tag.slice(1));
+      if (level === 2 || level === 3) toc.push({ id, level, text: headingText(inline) });
     });
+    state.env.toc = toc;
   });
 
   // ![alt](file) for images; the same syntax with an audio file gives a player labelled with the alt text.
@@ -269,12 +299,14 @@ export async function loadPosts({ includeDrafts = false } = {}) {
       throw new Error(`${r.file}: frontmatter needs a \`description\` (one sentence, used for search results and link previews)`);
     }
     const slug = slugByBase.get(r.baseName);
-    const words = r.content.split(/\s+/).filter(Boolean).length;
     let html;
     let image = "";
+    let links;
+    const env = { lang: r.lang };
     try {
-      html = renderChecked(md, r.content, resolveLink, { lang: r.lang });
+      html = renderChecked(md, r.content, resolveLink, env);
       if (r.data.image) image = mediaUrl(String(r.data.image));
+      links = parseLinks(r.data);
     } catch (err) {
       throw new Error(`${r.file}: ${err.message}`);
     }
@@ -284,8 +316,9 @@ export async function loadPosts({ includeDrafts = false } = {}) {
       description: r.data.description ? String(r.data.description) : "",
       date: toDateString(r.data.date),
       draft: Boolean(r.data.draft),
-      minutes: Math.max(1, Math.round(words / 220)),
       image,
+      links,
+      toc: env.toc,
       html,
     };
     if (!r.file.match(/\.(es|en)\.md$/)) post.date = toDateString(r.data.date);

@@ -3,6 +3,7 @@ title: "Diuclar: un agente de voz para el 012"
 date: 2026-12-12
 description: "Lo que construimos en el Aina Hack 2026: un agente que atiende el teléfono en catalán con Salamandra, y cómo medimos si funciona."
 lang: es
+github: "https://github.com/nicorosaless/diuclar"
 draft: false
 ---
 
@@ -19,4 +20,4 @@ src: /diuclar/slides/
 title: Diapositivas de Diuclar (en catalán)
 ```
 
-Lo hicimos Hugo Juanola, Alex Latorre, Robert Ostrozhinskiy y yo. [Código en GitHub](https://github.com/nicorosaless/diuclar)
+Lo hicimos Hugo Juanola, Alex Latorre, Robert Ostrozhinskiy y yo.

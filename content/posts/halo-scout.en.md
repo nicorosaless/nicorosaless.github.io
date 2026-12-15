@@ -3,6 +3,8 @@ title: "The README was a trap: hardening code scouts for the Halo Competition"
 date: 2026-12-12
 description: "We used Halo to train small code scouts to ignore a fake maintainer’s note. A simple filter beat them until the note named a real source file."
 lang: en
+github: "https://github.com/nicorosaless/halo/tree/scout-ft-hf"
+huggingface: "https://huggingface.co/collections/nicorosales/halo-scout"
 draft: false
 ---
 
@@ -336,5 +338,3 @@ Both models learned to leave the path out of the answer, not to stay away from i
 If I were putting this scout in front of a coding agent, I’d decide which files it can read before it ever sees the issue. By the time a filter gets the answer, the scout may already have opened the file.
 
 [Full results and limitations](https://github.com/nicorosaless/halo/blob/scout-ft-hf/competition/scout/writeup.md) · [Reproduce the evaluation](https://github.com/nicorosaless/halo/blob/scout-ft-hf/competition/scout/reproduce.md)
-
-I also worked on [Diuclar at Aina Hack 2026](/diuclar/), where we fine-tuned Salamandra to answer phone calls in Catalan.
