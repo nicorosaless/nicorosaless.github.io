@@ -88,6 +88,33 @@ ref_line: [{ x: 3, label: x=3 }, { y: 2.5 }]
   assert.match(html, /human: \(2\.82, 4\.6\) \[4\.1, 4\.9\]/);
 });
 
+test("rows: one bar per series and label, scaled to the largest, with the unit on each value", () => {
+  const html = renderChart(`
+type: rows
+title: Violations
+subtitle: "% of episodes. Lower is better."
+unit: "%"
+x: [Qwen, Ministral]
+series:
+  - name: Fine-tuned
+    data: [1.5, 47]
+  - name: Base
+    data: [94, null]
+`);
+  assert.match(html, /panel__title">Violations<.*panel__sub">% of episodes\. Lower is better\.</);
+  assert.equal(count(html, /class="rows__group"/g), 2);
+  assert.equal(count(html, /class="rows__row/g), 3, "null skips the row");
+  assert.equal(count(html, /rows__row is-subject"><span>Fine-tuned</g), 2, "the first series is the subject");
+  assert.match(html, /width:100\.0%"><\/i><b>94\.0%</);
+  assert.match(html, /width:50\.0%"><\/i><b>47\.0%</, "every value shows the same decimals");
+});
+
+test("rows rejects what it cannot draw", () => {
+  assert.throws(() => renderChart("type: rows\nx: [a]\ndata: [1]\nref_line: 1"), /rows charts do not take ref_line; use hbar/);
+  assert.throws(() => renderChart("type: rows\nx: [a]\ndata: [1]\nerror: [0.1]"), /do not take error/);
+  assert.throws(() => renderChart("type: rows\nx: [a, b]\ndata: [-1, 2]"), /need values >= 0/);
+});
+
 test("bad specs fail loudly with a readable message", () => {
   assert.throws(() => renderChart("type: pie\ndata: [1]"), /unknown type "pie"/);
   assert.throws(() => renderChart("type: bar\nx_log: true\ndata: [1]"), /x_log needs type hbar or scatter/);

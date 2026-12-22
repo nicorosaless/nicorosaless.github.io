@@ -58,37 +58,74 @@ ejemplo de cada cosa. Resumen:
 | Fórmula en bloque | `$$ … $$` en su propio párrafo |
 | Audio | `![[clip.mp3\|Xerra v4s]]` o `![Xerra v4s](clip.mp3)`, uno por línea |
 | Nota al pie | `texto[^1]` y, en cualquier sitio, `[^1]: fuente` |
-| Gráfica | bloque ` ```chart ` con YAML: `line`, `bar`, `hbar`, `scatter` |
+| Gráfica | bloque ` ```chart ` con YAML: `line`, `bar`, `hbar`, `scatter`, `rows` (ver abajo) |
+| Esquema | bloque ` ```diagram ` con YAML: cajas y cables (ver abajo) |
 | Diapositivas | bloque ` ```slides ` con YAML: `src` (carpeta bajo `public/`, con su `index.html`), `title`, `ratio` |
 | Código | bloque con lenguaje; `title="f.py"`, `{2-3}`, `// [!code ++]` |
 | Callout | `> [!note] Título` |
 | Enlace a otro post | `[[slug\|texto]]` |
 | Imagen de previsualización | `image: figura.png` en el frontmatter (de `public/posts-media/`) |
-| Enlaces del post | `github:` y `huggingface:` en el frontmatter (ver abajo) |
+| Enlaces del post | `github:`, `huggingface:` y `links:` en el frontmatter (ver abajo) |
 
 ### Enlaces e índice
 
-Bajo el título, el post lleva como mucho dos enlaces con icono: su repo y su
-página de Hugging Face (modelo, dataset o Space). Van en el frontmatter:
+Bajo el título va la `description`, en tiras grises, y como mucho dos botones:
+el repo del post y su página de Hugging Face. El post acaba con esos mismos
+botones más los de `links:`, en lugar del pie de la web. Todo sale del
+frontmatter:
 
 ```yaml
 github: "https://github.com/nicorosaless/halo/tree/scout-ft-hf"
 huggingface: "https://huggingface.co/collections/nicorosales/halo-scout"
+links:
+  - { label: Replay the searches, url: "https://…", main: true } # botón lleno
+  - { label: Full results, url: "https://…" }                    # con borde
+  - { label: Paper, soon: true }                                 # discontinuo, sin URL
 ```
 
 Todo post publicado lleva `github:`. El resto de enlaces (otros modelos,
 datos, issues, documentación) van en el texto, en la frase que los usa.
 
-El índice sale solo: con dos o más `##`, el post empieza con la lista de sus
-secciones y, en pantallas anchas, una barra de rayas a la izquierda (una por
-`##` y `###`) marca la sección que se está leyendo y despliega los títulos al
-pasar el ratón.
+El índice sale solo con dos o más `##`. En pantallas de 1100 px o más es una
+barra de rayas a la izquierda (una por `##` y `###`), que marca la sección que
+se está leyendo y descubre los títulos al pasar el ratón. En las más estrechas
+es la lista de secciones al principio del post.
+
+### Gráficas y esquemas
+
+Los dos llevan `title`, `subtitle` y `caption`. En `subtitle` va qué se mide y
+en qué dirección es mejor, para que la métrica se entienda sin leer el pie.
+
+Para comparar unos pocos sistemas usa `type: rows`: la primera serie es la
+protagonista y va en turquesa. Con `unit: "%"` cada valor lleva su unidad.
+
+Un esquema es una rejilla de cajas y una lista de cables:
+
+```yaml
+title: Code scout
+nodes:
+  issue: { at: [1, 1], label: GitHub issue, kind: ext }
+  scout: { at: [2, 1], label: Code scout, note: 4 turns, kind: focus }
+  repo: { at: [2, 2], label: Repository, kind: data }
+edges:
+  - issue => scout
+  - "scout <-> repo: glob, grep, read"
+```
+
+`at` es `[columna, fila]`. El motor calcula el tamaño de las cajas, traza los
+cables en ángulo recto sin pisar cajas ni títulos y dibuja otra versión para el
+móvil. Si un cable no cabe o falta un nodo, el build falla y dice cuál. Todas
+las claves están en la cabecera de `scripts/blog/diagram.js`, y la guía de
+estilo tiene tres arquitecturas completas.
 
 ## Cómo funciona
 
 - `scripts/blog/render.js` pasa el Markdown a HTML en el build: markdown-it,
   Shiki, KaTeX (HTML + MathML), notas al pie, callouts y embeds de Obsidian.
   En el navegador no se carga nada de eso, solo el CSS.
+- `scripts/blog/charts.js` y `scripts/blog/diagram.js` dibujan las gráficas y
+  los esquemas, también en el build. Los colores salen de los tokens de
+  `src/styles.css`, así que siguen el modo claro y el oscuro.
 - `scripts/blog/vite-plugin-blog.js` expone los posts como `virtual:blog` y
   escribe un HTML por página y post, con `<title>`, `description`, canonical y
   OpenGraph, además de `feed.xml`, `sitemap.xml` y `robots.txt`.

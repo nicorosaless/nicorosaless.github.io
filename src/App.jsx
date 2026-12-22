@@ -4,14 +4,14 @@ import { posts } from "virtual:blog";
 import { hackathons, jobs, links, projects } from "./data/profile";
 import Timeline from "./components/Timeline";
 import { ProjectNotes } from "./components/Projects";
-import { PostLinks, PostRail, PostToc } from "./components/PostNav";
+import { PostEnd, PostLinks, PostRail, PostToc } from "./components/PostNav";
 import { samePage } from "./route-change";
 
 const HOME_URL = import.meta.env.BASE_URL;
 const BLOG_URL = `${HOME_URL}blog/`;
 const PROJECTS_URL = `${HOME_URL}projects/`;
 const THEME_KEY = "theme";
-const t = { copyCode: "Copy", copied: "Copied" };
+const t = { copyCode: "Copy", copied: "Copied", copyFailed: "Could not copy" };
 
 const postUrl = (slug) => `${HOME_URL}${slug}/`;
 const trim = (path) => path.replace(/\/+$/, "");
@@ -264,15 +264,19 @@ function Post({ post }) {
       const button = event.target.closest("[data-copy]");
       if (!button) return;
       const code = button.closest(".code")?.querySelector("pre")?.innerText ?? "";
+      // The button shows an icon picked by data-copy; its text is for screen readers.
+      const show = (state, text) => {
+        button.dataset.copy = state;
+        button.textContent = text;
+      };
       try {
         await navigator.clipboard.writeText(code);
-        button.textContent = t.copied;
+        show("done", t.copied);
       } catch {
-        button.textContent = "×";
+        show("failed", t.copyFailed);
       }
-      setTimeout(() => (button.textContent = t.copyCode), 1400);
+      setTimeout(() => show("", t.copyCode), 1400);
     }
-    body.querySelectorAll("[data-copy]").forEach((b) => (b.textContent = t.copyCode));
     body.addEventListener("click", onClick);
     return () => body.removeEventListener("click", onClick);
   }, [text.html]);
@@ -284,10 +288,16 @@ function Post({ post }) {
         {text.draft && <span className="draft-badge">draft</span>}
       </p>
       <h1 className="post-title">{text.title}</h1>
+      {text.description && (
+        <p className="post-lead">
+          <span>{text.description}</span>
+        </p>
+      )}
       <PostLinks links={text.links} />
       <PostToc toc={text.toc} lang={postLang(post)} />
       <PostRail toc={text.toc} lang={postLang(post)} />
       <div className="prose" ref={bodyRef} dangerouslySetInnerHTML={{ __html: text.html }} />
+      <PostEnd links={text.links} more={text.endLinks} lang={postLang(post)} />
     </article>
   );
 }
@@ -321,7 +331,7 @@ export default function App({ path }) {
       <main className={`site-shell site-shell--${route.page}`}>
         <TopBar page={route.page} theme={theme} onThemeToggle={toggleTheme} />
         {page}
-        <Footer />
+        {route.page !== "post" && <Footer />}
       </main>
     </div>
   );

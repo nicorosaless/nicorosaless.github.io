@@ -1,9 +1,9 @@
-// Renders ```chart blocks (YAML spec) to static SVG at build time.
+// Renders ```chart blocks (YAML spec) to static SVG at build time (`rows` is plain HTML).
 // Colors come from CSS custom properties, so charts follow the site theme.
 //
 // Spec (every key optional unless noted):
-//   type: line | bar | hbar | scatter                     (default line)
-//   title, caption, x_label, y_label
+//   type: line | bar | hbar | scatter | rows              (default line)
+//   title, subtitle, caption, x_label, y_label            subtitle: what is measured, and which way is better
 //   x: [labels]            category labels for line, bar and hbar (hbar draws them on the left)
 //   series: [{ name, data, error, line }]                 (or a single top-level `data`/`error`)
 //     data   line/bar/hbar: one number per label (null skips it)
@@ -15,16 +15,19 @@
 //   ref_line: 0.5 | { y: 0.5, label: chance } | { x: 1 } | [ … ]   dashed reference line(s); a plain
 //            number or `value` sits on the value axis (y, or x for hbar); x needs hbar or scatter
 //   show_values: true                                     hbar: print each value after its bar
+//   unit: "%"                                             rows: printed after each value
+//
+// `rows` compares a few systems: one group per label in `x`, one row per series (name, bar, value).
+// The first series is the subject and takes the accent; the rest are grey.
 import YAML from "yaml";
+import { esc, panel } from "./panel.js";
 
 const W = 640;
 const H = 320;
 const PAD = { top: 16, right: 24, bottom: 36, left: 52 };
 const SERIES_VARS = ["--chart-1", "--chart-2", "--chart-3", "--chart-4"];
-const TYPES = ["line", "bar", "hbar", "scatter"];
+const TYPES = ["line", "bar", "hbar", "scatter", "rows"];
 
-const esc = (s) =>
-  String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const isNum = (v) => typeof v === "number" && Number.isFinite(v);
 const f1 = (v) => v.toFixed(1);
 const colorOf = (si) => `var(${SERIES_VARS[si % SERIES_VARS.length]})`;
@@ -307,11 +310,32 @@ function renderScatter(spec) {
   return { parts, height: H };
 }
 
+// Keys `rows` would otherwise drop without a word.
+const NOT_IN_ROWS = ["x_min", "x_max", "y_min", "y_max", "x_log", "y_log", "ref_line", "x_label", "y_label"];
+
+function renderRows(spec) {
+  const { series, x, unit = "" } = spec;
+  const extra = NOT_IN_ROWS.filter((k) => spec[k] != null).concat(series.some((s) => s.error) ? ["error"] : []);
+  if (extra.length) throw new Error(`chart: rows charts do not take ${extra.join(", ")}; use hbar`);
+  const values = series.flatMap((s) => s.data).filter(isNum);
+  const max = Math.max(...values);
+  if (!(max > 0) || values.some((v) => v < 0)) throw new Error("chart: rows charts need values >= 0, with at least one above 0");
+  const decimals = Math.max(...values.map((v) => String(v).split(".")[1]?.length ?? 0));
+  const row = (s, si, i) =>
+    s.data[i] == null
+      ? ""
+      : `<div class="rows__row${si === 0 ? " is-subject" : ""}"><span>${esc(s.name ?? "")}</span>` +
+        `<span class="rows__bar"><i style="width:${f1((s.data[i] / max) * 100)}%"></i><b>${s.data[i].toFixed(decimals)}${esc(unit)}</b></span></div>`;
+  return x.map((label, i) => `<div class="rows__group">${esc(label)}</div>${series.map((s, si) => row(s, si, i)).join("")}`).join("");
+}
+
 export function renderChart(source) {
   const spec = normalize(YAML.parse(source));
-  const { parts, height } = spec.type === "hbar" ? renderHbar(spec) : spec.type === "scatter" ? renderScatter(spec) : renderColumns(spec);
-  const { series } = spec;
+  const { type, series } = spec;
+  const frame = (body) => panel({ ...spec, className: `chart chart--${type}`, body });
+  if (type === "rows") return frame(renderRows(spec));
 
+  const { parts, height } = type === "hbar" ? renderHbar(spec) : type === "scatter" ? renderScatter(spec) : renderColumns(spec);
   const label = spec.title ?? series.map((s) => s.name).filter(Boolean).join(", ");
   const legend =
     series.length > 1 || series[0].name
@@ -321,7 +345,8 @@ export function renderChart(source) {
   const scales = [spec.x_log && "x", spec.y_log && "y"].filter(Boolean);
   if (scales.length) axes.push(`log scale on ${scales.join(" and ")}`);
 
-  return `<figure class="chart chart--${spec.type}">${spec.title ? `<figcaption class="chart__title">${esc(spec.title)}</figcaption>` : ""}${legend}<svg viewBox="0 0 ${W} ${height}" role="img" aria-label="${esc(label)}">${parts.join("")}</svg>${
-    axes.length ? `<p class="chart__axes">${axes.join(" · ")}</p>` : ""
-  }${spec.caption ? `<p class="chart__caption">${esc(spec.caption)}</p>` : ""}</figure>`;
+  return frame(
+    `${legend}<svg viewBox="0 0 ${W} ${height}" role="img" aria-label="${esc(label)}">${parts.join("")}</svg>` +
+      (axes.length ? `<p class="chart__axes">${axes.join(" · ")}</p>` : ""),
+  );
 }

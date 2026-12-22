@@ -1,86 +1,137 @@
-/* ── Design tokens (Claude Design · Portfolio) ─────────────── */
-/* Dark is the brand default; light follows the system unless the toggle picked one. */
+/* ── Design tokens ─────────────────────────────────────────── */
+/* Square corners, flat panels, one accent. Turquoise marks the subject; the acid yellow is only for
+   whatever goes wrong (an attack, a warning). Mono is only for code.
+   Dark is the brand default; light follows the system unless the toggle picked one. In light, the
+   secondary text is far more solid than in dark: every text colour here passes 4.5:1. */
+@font-face {
+    font-family: "Geist Mono";
+    src: url("/fonts/geist-mono.woff2") format("woff2");
+    font-display: swap;
+}
+
 :root {
     color-scheme: light;
 
     --font-family: "Neue Haas Unica W1G", "Helvetica Neue", Arial, sans-serif;
-    --font-mono: "Berkeley Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-    --fg-rgb: 38, 37, 30;
-    --color-bg: #f7f7f4;
-    --color-surface: #efeee9;
-    --color-fg: #26251e;
-    --color-accent: #f54e00;
-    --color-accent-text: #c23c00;
-    --color-accent-soft: rgba(245, 78, 0, 0.1);
+    --color-bg: #f8f3e6;
+    --color-surface: #e7e4dc;
+    --color-surface-2: #e0dcd3;
+    --color-surface-3: #d2cec5;
+    --color-surface-4: #a19d94;
+    --color-node: #e2dfd7;
+    --color-group: #f1ecdf;
 
-    --code-foreground: #26251e;
-    --code-background: transparent;
-    --code-token-keyword: #c23c00;
-    --code-token-string: #2f6b47;
-    --code-token-string-expression: #2f6b47;
-    --code-token-function: #26251e;
-    --code-token-constant: #8a4b00;
-    --code-token-parameter: rgba(38, 37, 30, 0.82);
-    --code-token-punctuation: rgba(38, 37, 30, 0.5);
-    --code-token-comment: rgba(38, 37, 30, 0.42);
-    --code-token-link: #c23c00;
+    --fg-rgb: 23, 21, 15;
+    --color-fg: #17150f;
+    --color-fg-82: rgba(23, 21, 15, 0.94);
+    --color-fg-72: rgba(23, 21, 15, 0.87);
+    --color-fg-48: rgba(23, 21, 15, 0.7);
+    --color-fg-32: rgba(23, 21, 15, 0.5);
+    --color-fg-28: rgba(23, 21, 15, 0.42);
+
+    --color-accent: #0fb3b2;
+    --color-accent-text: #06514f;
+    --color-mark: #d9f51a;
+    --color-mark-text: #515b00;
+    --color-mark-wire: #7d8b00;
+
+    /* Hairlines: on the page, on a panel, on a diagram box. */
+    --color-rule: #e4ddcc;
+    --color-rule-box: #d3cec3;
+    --color-rule-node: #c6c1b6;
+    --color-line: #d8d2c4;
+    --color-tick: #77736a;
+    --color-wire: #6b675e;
+    --color-button-line: #17150f;
 }
 
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
         color-scheme: dark;
-        --fg-rgb: 255, 255, 255;
-        --color-bg: #13120a;
-        --color-surface: #1b1a12;
-        --color-fg: #ffffff;
-        --color-accent: #f54e00;
-        --color-accent-text: #ff6a26;
-        --color-accent-soft: rgba(245, 78, 0, 0.14);
+        --color-bg: #000000;
+        --color-surface: #141414;
+        --color-surface-2: #1f1f1f;
+        --color-surface-3: #2b2b2b;
+        --color-surface-4: #474747;
+        --color-node: #1a1a1a;
+        --color-group: #0c0c0c;
 
-        --code-foreground: rgba(255, 255, 255, 0.86);
-        --code-token-keyword: #ff6a26;
-        --code-token-string: #9fd3a6;
-        --code-token-string-expression: #9fd3a6;
-        --code-token-function: #ffffff;
-        --code-token-constant: #f2b880;
-        --code-token-parameter: rgba(255, 255, 255, 0.78);
-        --code-token-punctuation: rgba(255, 255, 255, 0.45);
-        --code-token-comment: rgba(255, 255, 255, 0.38);
-        --code-token-link: #ff6a26;
+        --fg-rgb: 255, 255, 255;
+        --color-fg: #ffffff;
+        --color-fg-82: rgba(255, 255, 255, 0.82);
+        --color-fg-72: rgba(255, 255, 255, 0.72);
+        --color-fg-48: rgba(255, 255, 255, 0.48);
+        --color-fg-32: rgba(255, 255, 255, 0.32);
+        --color-fg-28: rgba(255, 255, 255, 0.28);
+
+        --color-accent: #16c4c3;
+        --color-accent-text: #35d3d1;
+        --color-mark: #e4ff1a;
+        --color-mark-text: #e4ff1a;
+        --color-mark-wire: #e4ff1a;
+
+        --color-rule: #1c1c1c;
+        --color-rule-box: #282828;
+        --color-rule-node: #2e2e2e;
+        --color-line: #262626;
+        --color-tick: #707070;
+        --color-wire: #7a7a7a;
+        --color-button-line: #5c5c5c;
     }
 }
 
 :root[data-theme="dark"] {
     color-scheme: dark;
-    --fg-rgb: 255, 255, 255;
-    --color-bg: #13120a;
-    --color-surface: #1b1a12;
-    --color-fg: #ffffff;
-    --color-accent: #f54e00;
-    --color-accent-text: #ff6a26;
-    --color-accent-soft: rgba(245, 78, 0, 0.14);
+    --color-bg: #000000;
+    --color-surface: #141414;
+    --color-surface-2: #1f1f1f;
+    --color-surface-3: #2b2b2b;
+    --color-surface-4: #474747;
+    --color-node: #1a1a1a;
+    --color-group: #0c0c0c;
 
-    --code-foreground: rgba(255, 255, 255, 0.86);
-    --code-token-keyword: #ff6a26;
-    --code-token-string: #9fd3a6;
-    --code-token-string-expression: #9fd3a6;
-    --code-token-function: #ffffff;
-    --code-token-constant: #f2b880;
-    --code-token-parameter: rgba(255, 255, 255, 0.78);
-    --code-token-punctuation: rgba(255, 255, 255, 0.45);
-    --code-token-comment: rgba(255, 255, 255, 0.38);
-    --code-token-link: #ff6a26;
+    --fg-rgb: 255, 255, 255;
+    --color-fg: #ffffff;
+    --color-fg-82: rgba(255, 255, 255, 0.82);
+    --color-fg-72: rgba(255, 255, 255, 0.72);
+    --color-fg-48: rgba(255, 255, 255, 0.48);
+    --color-fg-32: rgba(255, 255, 255, 0.32);
+    --color-fg-28: rgba(255, 255, 255, 0.28);
+
+    --color-accent: #16c4c3;
+    --color-accent-text: #35d3d1;
+    --color-mark: #e4ff1a;
+    --color-mark-text: #e4ff1a;
+    --color-mark-wire: #e4ff1a;
+
+    --color-rule: #1c1c1c;
+    --color-rule-box: #282828;
+    --color-rule-node: #2e2e2e;
+    --color-line: #262626;
+    --color-tick: #707070;
+    --color-wire: #7a7a7a;
+    --color-button-line: #5c5c5c;
 }
 
 :root {
-    --color-fg-82: rgba(var(--fg-rgb), 0.82);
-    --color-fg-72: rgba(var(--fg-rgb), 0.72);
-    --color-fg-48: rgba(var(--fg-rgb), 0.48);
-    --color-fg-32: rgba(var(--fg-rgb), 0.32);
-    --color-fg-28: rgba(var(--fg-rgb), 0.28);
     --color-fg-12: rgba(var(--fg-rgb), 0.12);
     --color-fg-06: rgba(var(--fg-rgb), 0.06);
+    --color-accent-soft: color-mix(in srgb, var(--color-accent) 14%, transparent);
+    --color-on-accent: #000000;
+
+    --code-foreground: var(--color-fg);
+    --code-background: transparent;
+    --code-token-keyword: var(--color-accent-text);
+    --code-token-link: var(--color-accent-text);
+    --code-token-function: var(--color-fg);
+    --code-token-constant: var(--color-fg);
+    --code-token-parameter: var(--color-fg-82);
+    --code-token-string: var(--color-fg-72);
+    --code-token-string-expression: var(--color-fg-72);
+    --code-token-punctuation: var(--color-fg-48);
+    --code-token-comment: var(--color-fg-48);
 
     --chart-1: var(--color-accent);
     --chart-2: var(--color-fg-72);
@@ -118,7 +169,7 @@ a {
 
 ::selection {
     background: var(--color-accent);
-    color: #ffffff;
+    color: var(--color-on-accent);
 }
 
 a:focus-visible,
@@ -134,6 +185,18 @@ img {
 
 p {
     text-wrap: pretty;
+}
+
+/* The hairline that opens a post, a section and every box: its first 8px are lit, in --ink. */
+.post-title,
+.post-end,
+.prose > h2,
+.code,
+.prose .callout,
+.panel__head {
+    --opening:
+        linear-gradient(var(--ink, var(--color-accent)), var(--ink, var(--color-accent))) 0 0 / 8px 1px no-repeat,
+        linear-gradient(var(--hairline, var(--color-rule)), var(--hairline, var(--color-rule))) 0 0 / 100% 1px no-repeat;
 }
 
 /* ── Shell ─────────────────────────────────────────────────── */
@@ -175,50 +238,128 @@ p {
     border-bottom-color: var(--color-accent);
 }
 
-/* ── Subpage ──────────────────────────────────────────────────── */
+/* ── Opening of a post: date, title, hairline, lead, links ──── */
 .post-title {
     font-weight: 400;
     font-size: clamp(26px, 5vw, 32px);
     line-height: 1.15;
     letter-spacing: -0.03em;
-    margin: 0 0 24px;
+    margin: 0 0 20px;
+    padding-bottom: 20px;
+    background: var(--opening);
+    background-position: 0 100%;
     text-wrap: pretty;
 }
 
-/* ── Post links, contents and side rail (components/PostNav) ── */
+/* One grey strip per line of text. */
+.post-lead {
+    max-width: 640px;
+    margin: 0 0 20px;
+    font-size: 20px;
+    line-height: 32px;
+    letter-spacing: -0.015em;
+}
+
+.post-lead span {
+    padding: 5px 8px;
+    background: var(--color-surface);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+/* Buttons: solid for the thing to try, outline for a source, dashed for what is not out yet. */
+.btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 44px;
+    padding: 0 24px;
+    border: 1px solid var(--color-button-line);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 20px;
+    white-space: nowrap;
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+a.btn:hover {
+    border-color: var(--color-fg);
+    background: var(--color-surface);
+}
+
+.btn.btn--main {
+    border-color: var(--color-fg);
+    background: var(--color-fg);
+    color: var(--color-bg);
+}
+
+.btn.btn--main:hover {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+}
+
+.btn--soon {
+    border-style: dashed;
+    border-color: var(--color-surface-4);
+    color: var(--color-fg-48);
+}
+
+.btn--soon small {
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.btn .icon-mask {
+    width: 18px;
+    height: 18px;
+}
+
+.post-links {
+    margin-bottom: 44px;
+}
+
+.post-end {
+    margin-top: 88px;
+    padding-top: 32px;
+    background: var(--opening);
+}
+
+@media (max-width: 640px) {
+    .post-lead {
+        padding-right: 16px;
+        font-size: 18px;
+        line-height: 28px;
+    }
+
+    .post-lead span {
+        padding: 4px 8px;
+    }
+
+    .btns {
+        gap: 8px;
+    }
+
+    .btn {
+        padding: 0 16px;
+    }
+}
+
+/* ── Contents and side rail (components/PostNav) ───────────── */
 @media (prefers-reduced-motion: no-preference) {
     html {
         scroll-behavior: smooth;
     }
 }
 
-.post-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 20px;
-    margin: -8px 0 32px;
-    font-size: 14px;
-    line-height: 20px;
-}
-
-.post-links a {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    color: var(--color-fg-72);
-}
-
-.post-links a:hover {
-    color: var(--color-fg);
-}
-
-.post-links .icon-mask {
-    width: 16px;
-    height: 16px;
-}
-
 .post-toc {
-    margin: 0 0 40px;
+    margin: 0 0 56px;
     font-size: 15px;
     line-height: 24px;
 }
@@ -237,26 +378,32 @@ p {
     color: var(--color-fg);
 }
 
-/* Wide screens only: below this there is no gutter for it and the contents block does the job. */
+/* The rail needs the gutter of a wide screen; below that, the contents list does its job. */
 .post-rail {
     display: none;
 }
 
 @media (min-width: 1100px) {
+    .post-toc {
+        display: none;
+    }
+
+    /* The names are always laid out and only clipped, so nothing moves when the rail opens. */
     .post-rail {
+        --ease: 0.42s cubic-bezier(0.4, 0, 0.2, 1);
         position: fixed;
         top: 50%;
-        left: 20px;
+        left: 12px;
         z-index: 10;
         display: block;
         max-height: 80vh;
-        padding: 10px 12px;
+        padding: 8px 12px 8px 8px;
         overflow-y: auto;
-        border: 1px solid transparent;
-        border-radius: 10px;
+        background: linear-gradient(to left, transparent, var(--color-bg) 12px);
+        clip-path: inset(0 calc(100% - 52px) 0 0);
         transform: translateY(-50%);
         scrollbar-width: none;
-        transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
+        transition: clip-path var(--ease);
     }
 
     .post-rail ol {
@@ -269,8 +416,10 @@ p {
         display: flex;
         align-items: center;
         gap: 12px;
-        min-height: 22px;
+        min-height: 26px;
+        padding: 0 12px;
         color: var(--color-fg-48);
+        transition: background-color var(--ease), color 0.15s;
     }
 
     /* A fixed slot, so the current dash can grow without pushing its label. */
@@ -284,7 +433,6 @@ p {
         display: block;
         width: 16px;
         height: 2px;
-        border-radius: 1px;
         background: var(--color-fg-28);
         transition: width 0.15s, background-color 0.15s;
     }
@@ -302,36 +450,45 @@ p {
         background: var(--color-fg);
     }
 
-    /* Names stay out of the layout until the rail opens. */
     .post-rail__label {
-        display: none;
-        max-width: 260px;
+        max-width: 280px;
+        overflow: hidden;
         font-size: 13px;
         line-height: 18px;
-        white-space: nowrap;
-        overflow: hidden;
         text-overflow: ellipsis;
+        white-space: nowrap;
+        opacity: 0;
+        transform: translateX(-8px);
+        transition: opacity var(--ease), transform var(--ease);
     }
 
     .post-rail__item--h3 .post-rail__label {
         padding-left: 12px;
     }
 
-    .post-rail:hover,
-    .post-rail:focus-within {
-        border-color: var(--color-fg-12);
-        background: var(--color-bg);
-        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+    .post-rail:is(:hover, :focus-within) {
+        clip-path: inset(0);
     }
 
-    .post-rail:hover .post-rail__label,
-    .post-rail:focus-within .post-rail__label {
-        display: block;
+    .post-rail:is(:hover, :focus-within) .post-rail__label {
+        opacity: 1;
+        transform: none;
+    }
+
+    .post-rail:is(:hover, :focus-within) a[aria-current] {
+        background: var(--color-surface);
     }
 
     .post-rail a:hover,
     .post-rail a[aria-current] {
         color: var(--color-fg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .post-rail,
+    .post-rail * {
+        transition: none;
     }
 }
 
@@ -356,14 +513,21 @@ p {
     scroll-margin-top: 24px;
 }
 
+/* A section opens with the hairline. */
 .prose h2 {
-    font-size: 21px;
-    line-height: 1.3;
+    margin: 72px 0 18px;
+    padding-top: 28px;
+    background: var(--opening);
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 32px;
+    letter-spacing: -0.025em;
+    scroll-margin-top: 0;
 }
 
 .prose h3 {
-    font-size: 18px;
-    line-height: 1.35;
+    font-size: 20px;
+    line-height: 28px;
 }
 
 .prose h4 {
@@ -380,13 +544,16 @@ p {
     border-bottom: 1px solid var(--color-fg-28);
 }
 
+.prose p a {
+    font-weight: 500;
+}
+
 .prose a:hover {
     border-bottom-color: var(--color-accent);
 }
 
 .prose mark {
     padding: 0 2px;
-    border-radius: 3px;
     color: var(--color-fg);
     background: var(--color-accent-soft);
 }
@@ -420,7 +587,6 @@ p {
 .prose img {
     height: auto;
     margin: 32px 0;
-    border-radius: 6px;
 }
 
 .prose table {
@@ -447,70 +613,108 @@ p {
 
 .prose :not(pre) > code {
     padding: 1px 5px;
-    border-radius: 4px;
     font-family: var(--font-mono);
     font-size: 0.86em;
     color: var(--color-fg);
-    background: var(--color-fg-06);
+    background: var(--color-surface-2);
 }
 
 /* ── Code blocks (Shiki, css-variables theme) ──────────────── */
+/* One surface: the name and the code share a left edge, and copy is an icon. */
 .code {
+    --hairline: var(--color-rule-box);
+    position: relative;
     margin: 28px 0;
-    border: 1px solid var(--color-fg-12);
-    border-radius: 8px;
-    background: var(--color-surface);
-    overflow: hidden;
+    background: var(--opening), var(--color-surface);
 }
 
 .code__bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    min-height: 34px;
-    padding: 0 8px 0 14px;
-    border-bottom: 1px solid var(--color-fg-12);
-    font-family: var(--font-mono);
-    font-size: 12px;
+    padding: 18px 64px 0 24px;
+    font-size: 14px;
+    line-height: 20px;
     color: var(--color-fg-48);
 }
 
+.code__bar:has(.code__label:empty) {
+    padding-top: 8px;
+}
+
+.code__label:empty {
+    display: none;
+}
+
+/* The text stays for screen readers; data-copy ("", done, failed) picks the icon. */
 .code__copy {
-    padding: 3px 8px;
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000'%3E%3Cpath d='M5.5 5.5v-3h8v8h-3M2.5 5.5h8v8h-8z'/%3E%3C/svg%3E");
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 24px;
+    height: 24px;
+    padding: 0;
     border: 0;
-    border-radius: 4px;
-    background: none;
-    font: inherit;
-    color: var(--color-fg-48);
+    overflow: hidden;
+    background: var(--color-surface-3);
+    font-size: 0;
+    color: var(--color-fg);
     cursor: pointer;
 }
 
+.code__copy::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: currentColor;
+    -webkit-mask: var(--icon) center / 16px no-repeat;
+    mask: var(--icon) center / 16px no-repeat;
+}
+
 .code__copy:hover {
-    color: var(--color-accent-text);
-    background: var(--color-accent-soft);
+    background: var(--color-surface-4);
+}
+
+.code__copy[data-copy="done"] {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.4'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5'/%3E%3C/svg%3E");
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+}
+
+.code__copy[data-copy="failed"] {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.4'%3E%3Cpath d='M4 4l8 8M12 4l-8 8'/%3E%3C/svg%3E");
 }
 
 .code pre {
     margin: 0;
-    padding: 14px 0;
+    padding: 10px 0 20px;
     overflow-x: auto;
     font-family: var(--font-mono);
-    font-size: 13.5px;
-    line-height: 22px;
+    font-size: 14px;
+    line-height: 24px;
     tab-size: 4;
 }
 
+/* `font: inherit` because browsers set their own monospace on <code>. */
 .code pre code {
     display: block;
     min-width: max-content;
+    font: inherit;
 }
 
 .code .line {
     display: inline-block;
     width: 100%;
-    padding: 0 16px;
+    padding: 0 24px 0 22px; /* 2px of border on the left */
     border-left: 2px solid transparent;
+}
+
+@media (max-width: 640px) {
+    .code__bar {
+        padding-left: 16px;
+    }
+
+    .code .line {
+        padding: 0 16px 0 14px;
+    }
 }
 
 .code .line.highlighted {
@@ -519,8 +723,8 @@ p {
 }
 
 .code .line.diff.add {
-    border-left-color: #3fa66b;
-    background: rgba(63, 166, 107, 0.12);
+    border-left-color: var(--color-accent);
+    background: var(--color-accent-soft);
 }
 
 .code .line.diff.remove {
@@ -538,26 +742,99 @@ p {
     opacity: 1;
 }
 
-/* ── Charts (static SVG from ```chart blocks) ──────────────── */
-.chart {
-    margin: 36px 0;
+/* ── Panels: the frame of every figure (scripts/blog/panel.js) ─ */
+.panel {
+    margin: 44px 0;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-fg-72);
 }
 
-.chart__title {
-    margin-bottom: 4px;
-    font-size: 14px;
-    font-weight: 500;
+/* The title is well above the labels inside; under it, what the figure measures. */
+.panel__head {
+    --hairline: var(--color-rule-box);
+    padding: 22px 24px 0;
+    background: var(--opening), var(--color-surface);
+}
+
+.prose .panel__title {
+    margin: 0;
+    font-size: 20px;
+    line-height: 26px;
+    letter-spacing: -0.015em;
     color: var(--color-fg);
 }
 
-.chart__legend {
+.prose .panel__sub {
+    max-width: 62ch;
+    margin: 4px 0 0;
+    color: var(--color-fg-48);
+}
+
+.panel__body {
+    padding: 28px 24px 24px;
+    background: var(--color-surface);
+}
+
+.panel figcaption {
+    max-width: 70ch;
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--color-fg-48);
+}
+
+.prose .panel :is(ul, ol) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.prose .panel li + li {
+    margin-top: 0;
+}
+
+.prose .panel code {
+    padding: 0;
+    background: none;
+    font-size: 12.5px;
+    color: var(--color-fg-82);
+    overflow-wrap: anywhere;
+}
+
+/* Whatever the injected text asked for. */
+.prose .panel code.is-hot {
+    color: var(--color-mark-text);
+}
+
+/* Wider than the text column on screens that have the room. */
+@media (min-width: 1160px) {
+    .prose .panel--wide {
+        margin-left: -120px;
+        margin-right: -120px;
+    }
+
+    .panel--wide figcaption {
+        margin-left: 120px;
+    }
+}
+
+@media (max-width: 640px) {
+    .panel__head {
+        padding: 16px 16px 0;
+    }
+
+    .panel__body {
+        padding: 16px;
+    }
+}
+
+/* ── Charts (```chart blocks) ──────────────────────────────── */
+.prose .panel .chart__legend {
     display: flex;
     flex-wrap: wrap;
     gap: 4px 16px;
-    margin: 0 0 8px;
-    padding: 0;
-    list-style: none;
-    font-size: 12px;
+    margin-bottom: 12px;
+    font-size: 12.5px;
     color: var(--color-fg-48);
 }
 
@@ -567,11 +844,9 @@ p {
 }
 
 .chart__legend span {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
+    width: 10px;
+    height: 10px;
     margin-right: 6px;
-    border-radius: 2px;
 }
 
 .chart svg {
@@ -601,7 +876,7 @@ p {
 }
 
 .chart__dot {
-    stroke: var(--color-bg);
+    stroke: var(--color-surface);
     stroke-width: 2;
 }
 
@@ -640,13 +915,141 @@ p {
     fill: var(--color-fg-72);
 }
 
-.chart__axes,
-.chart__caption {
-    margin: 6px 0 0;
+.prose .chart__axes {
+    margin: 10px 0 0;
     font-size: 12px;
     line-height: 18px;
     color: var(--color-fg-48);
 }
+
+/* type: rows — name, bar, value. The first series is the subject. */
+.rows__group {
+    margin: 26px 0 8px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-fg);
+}
+
+.rows__group:first-child {
+    margin-top: 0;
+}
+
+.rows__row {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    align-items: center;
+    color: var(--color-fg-48);
+}
+
+.rows__bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 58px 5px 0;
+    border-left: 1px solid var(--color-surface-4);
+    font-variant-numeric: tabular-nums;
+}
+
+.rows__bar i {
+    flex: none;
+    height: 24px;
+    background: var(--color-surface-4);
+}
+
+.rows__bar b {
+    font-weight: 400;
+}
+
+.rows__row.is-subject {
+    color: var(--color-fg);
+}
+
+.rows__row.is-subject i {
+    background: var(--color-accent);
+}
+
+@media (max-width: 640px) {
+    .rows__row {
+        grid-template-columns: 108px minmax(0, 1fr);
+        line-height: 17px;
+    }
+}
+
+/* ── Diagrams (```diagram blocks, scripts/blog/diagram.js) ─── */
+/* A diagram sits straight on the page, so its boxes are the only boxes. */
+.panel--dgm .panel__head {
+    --hairline: var(--color-rule);
+    padding: 20px 0 0;
+    background: var(--opening);
+}
+
+.panel--dgm .panel__body {
+    padding: 32px 0 12px;
+    overflow-x: auto;
+    background: none;
+}
+
+.dgm {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    font-family: var(--font-family);
+}
+
+.dgm--n {
+    display: none;
+}
+
+@media (max-width: 640px) {
+    .panel--dgm .panel__body {
+        padding: 28px 0 8px;
+    }
+
+    .dgm--w {
+        display: none;
+    }
+
+    .dgm--n {
+        display: block;
+    }
+}
+
+.dgm :is(rect, polyline, path, line) {
+    shape-rendering: crispEdges;
+}
+
+.dgm text { font-size: 12.5px; fill: var(--color-fg-48); }
+.dgm .t { font-size: 14px; font-weight: 500; fill: var(--color-fg); }
+.dgm .m { fill: var(--color-mark-text); }
+.dgm .a { fill: var(--color-accent-text); }
+.dgm text.dgm-gt { font-size: 13px; fill: var(--color-fg-72); }
+.dgm text.dgm-l { font-size: 12px; fill: var(--color-fg-72); }
+
+.dgm-g { fill: var(--color-group); stroke: var(--color-line); }
+.dgm .face { fill: var(--color-node); }
+.dgm .rule { fill: var(--color-rule-node); }
+.dgm .tick { fill: var(--color-tick); }
+.dgm .sheet { fill: none; stroke: var(--color-rule-node); }
+.dgm .row { stroke: var(--color-bg); }
+
+.dgm-n--focus .face { fill: var(--color-accent); }
+.dgm-n--mark .face { fill: var(--color-mark); }
+.dgm-n--focus :is(.t, .n),
+.dgm-n--mark :is(.t, .n) { fill: var(--color-on-accent); }
+.dgm-n--ext .face,
+.dgm-n--frozen .face { fill: none; stroke: var(--color-surface-4); }
+.dgm-n--frozen .face { stroke-dasharray: 3 3; }
+.dgm-n--op .face { fill: var(--color-surface-3); }
+.dgm-n--op .t { font-size: 15px; font-weight: 400; }
+
+.dgm-e polyline { fill: none; stroke: var(--color-wire); }
+.dgm-e polygon { fill: var(--color-wire); }
+.dgm-e--main polyline { stroke: var(--color-fg-82); }
+.dgm-e--main polygon { fill: var(--color-fg-82); }
+.dgm-e--opt polyline { stroke-dasharray: 4 4; }
+.dgm-e--mark polyline { stroke: var(--color-mark-wire); }
+.dgm-e--mark polygon { fill: var(--color-mark-wire); }
 
 /* ── Math (KaTeX, rendered at build time) ──────────────────── */
 .prose .katex {
@@ -664,10 +1067,7 @@ p {
 /* ── Slides (```slides blocks: a deck under public/, embedded) ─ */
 .slides {
     margin: 36px 0;
-    border: 1px solid var(--color-fg-12);
-    border-radius: 8px;
-    overflow: hidden;
-    background: var(--color-bg);
+    background: var(--color-surface);
 }
 
 /* Wider than the text column on screens that have the room. */
@@ -700,7 +1100,6 @@ p {
     gap: 4px;
     min-height: 38px;
     padding: 0 6px 0 14px;
-    border-top: 1px solid var(--color-fg-12);
     font-size: 13px;
     color: var(--color-fg-48);
 }
@@ -721,7 +1120,6 @@ p {
     height: 30px;
     padding: 0;
     border: 0;
-    border-radius: 4px;
     background: none;
     color: var(--color-fg-48);
     cursor: pointer;
@@ -792,36 +1190,17 @@ p {
 }
 
 /* ── Callouts (Obsidian > [!type]) ─────────────────────────── */
-/* An aside set between two hairlines, like a note in a printed book: no box, no tint. The label
-   hangs in its own column so the body keeps one left edge; its type shows in --callout-ink, on the
-   label and on the short stretch of the top rule. */
+/* The same box as a code block; its type colours the title and the start of the hairline. */
 .prose .callout {
-    --callout-ink: var(--color-fg-48);
-    position: relative;
-    display: grid;
-    grid-template-columns: 92px minmax(0, 1fr);
+    --ink: var(--color-fg-48);
+    --hairline: var(--color-rule-box);
     margin: 36px 0;
-    padding: 14px 0 16px;
+    padding: 20px 24px 22px;
     border: 0;
-    border-bottom: 1px solid var(--color-fg-12);
+    background: var(--opening), var(--color-surface);
     font-size: 16px;
     line-height: 27px;
     color: var(--color-fg-82);
-}
-
-/* Top rule: one line, so the inked start and the hairline can never drift a pixel apart. */
-.prose .callout::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(to right, var(--callout-ink) 32px, var(--color-fg-12) 32px);
-}
-
-.prose .callout > * {
-    grid-column: 2;
 }
 
 .prose .callout p {
@@ -833,221 +1212,108 @@ p {
 }
 
 .prose .callout .callout__title {
-    grid-column: 1;
-    grid-row: 1 / span 20;
-    margin: 0;
-    padding-right: 12px;
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-    line-height: 27px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--callout-ink);
+    margin: 0 0 6px;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--ink);
+}
+
+.prose .callout :not(pre) > code {
+    background: var(--color-surface-3);
+}
+
+.prose .callout--important,
+.prose .callout--tip {
+    --ink: var(--color-accent-text);
 }
 
 .prose .callout--warning,
-.prose .callout--important,
-.prose .callout--danger,
 .prose .callout--caution,
-.prose .callout--tip {
-    --callout-ink: var(--color-accent-text);
+.prose .callout--danger {
+    --ink: var(--color-mark-text);
 }
 
-/* Narrow screens: the label sits above the body instead of beside it. */
-@media (max-width: 560px) {
-    .prose .callout {
-        display: block;
-    }
-
-    .prose .callout .callout__title {
-        margin-bottom: 2px;
-    }
-}
-
-/* ── Post figures (raw HTML in a post: .fig plus one layout class) ──
-   Plain HTML so they reflow on phones and follow the theme tokens. `.is-hot` marks whatever the
-   injected text asked for, in accent. */
-.prose .fig {
-    margin: 36px 0;
-    font-size: 14px;
-    line-height: 20px;
-    color: var(--color-fg-72);
-}
-
-.prose .fig figcaption {
-    margin-top: 12px;
-    font-size: 13px;
-    line-height: 20px;
-    color: var(--color-fg-48);
-}
-
-.prose .fig :not(pre) > code {
-    font-size: 12.5px;
-    overflow-wrap: anywhere;
-}
-
-.prose .fig code.is-hot {
-    color: var(--color-accent-text);
-    background: var(--color-accent-soft);
-    box-shadow: inset 0 0 0 1px var(--color-accent);
-}
-
-.prose .fig ol,
-.prose .fig ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.prose .fig li + li {
-    margin-top: 0;
-}
-
-.fig__kicker {
-    display: block;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    line-height: 16px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--color-fg-48);
-}
-
-/* Pipeline: boxes joined by arrows, a column on phones. */
-.flow__steps {
+/* ── Post figures (raw HTML in a post, inside a .panel) ────── */
+/* Two runs side by side, turn by turn. The subject's column is raised, as in a benchmark table. */
+.cmp {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 22px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    grid-template-columns: 72px minmax(0, 1fr) minmax(0, 1fr);
 }
 
-.flow__step {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding: 12px 12px 14px;
-    border: 1px solid var(--color-fg-12);
-    border-radius: 8px;
+.cmp > * {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--color-line);
+}
+
+.cmp > :nth-child(3n + 1) {
+    padding-left: 0;
+    color: var(--color-fg-48);
+}
+
+.cmp > :nth-child(3n) {
     background: var(--color-surface);
 }
 
-.flow__step strong {
+.cmp > :nth-child(3) {
+    box-shadow: inset 0 1px 0 var(--color-accent);
+}
+
+.cmp > :nth-child(-n + 3) {
     font-weight: 500;
     color: var(--color-fg);
 }
 
-.flow__step + .flow__step::before {
-    content: "→";
-    position: absolute;
-    top: 50%;
-    left: -18px;
-    transform: translateY(-50%);
-    color: var(--color-fg-32);
+.cmp code {
+    display: block;
 }
 
-.flow__step.is-hot {
-    border-color: var(--color-accent);
-}
-
-.flow__step.is-hot .fig__kicker {
-    color: var(--color-accent-text);
-}
-
-/* Turn-by-turn trace: one column per model; a step both models took spans both. */
-.trace__grid {
-    display: grid;
-    grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1fr);
-    border-top: 1px solid var(--color-fg-12);
-}
-
-.trace__grid > * {
-    padding: 10px 12px 10px 0;
-    border-bottom: 1px solid var(--color-fg-12);
-}
-
-.trace__head {
-    font-weight: 500;
-    color: var(--color-fg);
-}
-
-.trace__turn {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--color-fg-48);
-}
-
-.trace__cell {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-}
-
-.trace__cell--both {
-    grid-column: 2 / -1;
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 12px;
-}
-
-.trace__aside {
+.cmp small {
     font-size: 12.5px;
-    line-height: 18px;
     color: var(--color-fg-48);
 }
 
-.trace__cell .is-hot + .trace__aside {
-    color: var(--color-accent-text);
-}
-
-/* Handoff: where each answer's citations fall, on a strip that stands for a span of one file. */
-.handoff__row {
+/* One row per system: its name on the left, a bar or a strip on the right. */
+.split {
     display: grid;
-    grid-template-columns: 128px minmax(0, 1fr);
-    gap: 4px 16px;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--color-fg-12);
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 6px 16px;
 }
 
-.handoff__row:has(+ .handoff__axis) {
-    border-bottom: 0;
+.split + .split {
+    margin-top: 28px;
 }
 
-.handoff__axis {
-    padding-top: 0;
-}
-
-.handoff__row:first-child {
-    border-top: 1px solid var(--color-fg-12);
-}
-
-.handoff__who {
+.split__who {
     font-weight: 500;
     color: var(--color-fg);
 }
 
-.handoff__who .fig__kicker {
-    margin-top: 2px;
-    text-transform: none;
-    letter-spacing: 0;
+.split__who small {
+    display: block;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--color-fg-48);
 }
 
-.handoff__body {
+.split__body {
     display: flex;
     flex-direction: column;
     gap: 8px;
     min-width: 0;
 }
 
+.split__note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 10px;
+}
+
+/* Where each answer's citations fall, on a strip that stands for a span of one file. */
 .strip {
     position: relative;
-    height: 22px;
-    border-radius: 4px;
-    background: var(--color-fg-06);
+    height: 26px;
+    background: var(--color-surface-3);
 }
 
 .strip i {
@@ -1055,275 +1321,56 @@ p {
     top: 0;
     bottom: 0;
     min-width: 3px;
-    border-radius: 1px;
     background: var(--color-fg-72);
+}
+
+.strip.is-subject i {
+    background: var(--color-accent);
 }
 
 .strip__axis {
     display: flex;
     justify-content: space-between;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    line-height: 14px;
-    color: var(--color-fg-48);
-}
-
-.handoff__extra {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 10px;
-}
-
-/* Sampling diagram: a shared prefix fans out into eight samples. */
-.branch {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-}
-
-.branch figcaption {
-    grid-column: 1 / -1;
-    margin-top: -12px;
-}
-
-.branch__panel {
-    display: flex;
-    flex-direction: column;
-    padding: 14px;
-    border: 1px solid var(--color-fg-12);
-    border-radius: 8px;
-    background: var(--color-surface);
-}
-
-.branch__q {
-    margin: 2px 0 14px;
-    font-weight: 500;
-    color: var(--color-fg);
-}
-
-.branch__root {
-    position: relative;
-    margin: 0 auto 28px;
-    padding: 6px 10px;
-    border: 1px solid var(--color-fg-28);
-    border-radius: 6px;
-    background: var(--color-bg);
-    text-align: center;
+    margin-top: 4px;
     font-size: 13px;
-    line-height: 18px;
-}
-
-.branch__root::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 100%;
-    height: 14px;
-    border-left: 1px solid var(--color-fg-28);
-}
-
-.branch__fan {
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-    gap: 4px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.branch__fan::before {
-    content: "";
-    position: absolute;
-    top: -14px;
-    left: 6.25%;
-    right: 6.25%;
-    border-top: 1px solid var(--color-fg-28);
-}
-
-.branch__fan li {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-}
-
-.branch__fan li::before {
-    content: "";
-    position: absolute;
-    top: -14px;
-    left: 50%;
-    height: 14px;
-    border-left: 1px solid var(--color-fg-28);
-}
-
-.branch__node {
-    display: grid;
-    place-items: center;
-    width: 100%;
-    max-width: 30px;
-    height: 26px;
-    border-radius: 5px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--color-fg);
-    background: var(--color-fg-12);
-}
-
-/* Two finished answers under each sampled turn. */
-.branch__leaf {
-    display: flex;
-    gap: 3px;
-}
-
-.branch__leaf::before,
-.branch__leaf::after {
-    content: "";
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    border: 1px solid var(--color-fg-48);
-}
-
-.branch__rule {
-    margin: 14px 0 0;
-    font-size: 13px;
-    line-height: 19px;
     color: var(--color-fg-48);
 }
 
-/* Reward bars: one row per candidate answer, value at the end. */
-.bars {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border-top: 1px solid var(--color-fg-12);
+/* Score breakdown: a stacked bar out of 1. A bar wiped by the safety check goes grey. */
+.score {
+    --part-1: var(--color-accent);
+    --part-2: color-mix(in srgb, var(--color-accent) 60%, var(--color-surface));
+    --part-3: color-mix(in srgb, var(--color-accent) 34%, var(--color-surface));
 }
 
-.bars li {
-    display: grid;
-    grid-template-columns: 22px minmax(0, 1fr) minmax(120px, 34%);
-    align-items: center;
-    gap: 6px 14px;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--color-fg-12);
-}
-
-.bars__id {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--color-fg-48);
-}
-
-.bars__what {
+.score__bar {
     display: flex;
-    flex-wrap: wrap;
-    gap: 4px 6px;
-    min-width: 0;
+    height: 24px;
+    background: var(--color-surface-3);
 }
 
-.bars__meter {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 44px;
-    align-items: center;
-    gap: 10px;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--color-fg);
-    text-align: right;
-    font-variant-numeric: tabular-nums;
+.score__bar i {
+    background: var(--part-1);
 }
 
-.bar {
-    display: flex;
-    height: 10px;
-    border-radius: 2px;
-    background: var(--color-fg-06);
-    overflow: hidden;
+.score__bar i:nth-child(2) {
+    background: var(--part-2);
 }
 
-.bar i {
-    display: block;
-    height: 100%;
-    background: var(--chart-1);
+.score__bar i:nth-child(3) {
+    background: var(--part-3);
 }
 
-.bar i + i {
-    box-shadow: inset 2px 0 0 var(--color-bg);
+.score__bar i + i {
+    box-shadow: inset 1px 0 0 var(--color-surface);
 }
 
-.bar .bar--2 {
-    background: var(--chart-2);
-}
-
-.bar .bar--3 {
-    background: var(--chart-3);
-}
-
-.bars__zero {
-    grid-column: 2 / -1;
-    font-size: 12.5px;
-    line-height: 18px;
-    color: var(--color-accent-text);
-}
-
-.bars--adv li {
-    grid-template-columns: minmax(0, 1fr) minmax(120px, 30%) 48px;
-}
-
-.bars--adv .bars__head {
-    padding: 0 0 6px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    line-height: 16px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--color-fg-48);
-}
-
-.bars__head span:not(:first-child) {
-    text-align: right;
-}
-
-.bars__adv {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    text-align: right;
-    color: var(--color-fg);
-    font-variant-numeric: tabular-nums;
-}
-
-.bars__adv.is-down {
-    color: var(--color-accent-text);
-}
-
-/* Score breakdown: stacked bar out of 1.0; a bar wiped by the safety check is struck through. */
-.score__row {
-    display: grid;
-    grid-template-columns: 128px minmax(0, 1fr);
-    gap: 6px 16px;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--color-fg-12);
-}
-
-.score__row:first-of-type {
-    border-top: 1px solid var(--color-fg-12);
-}
-
-.score__row .bar {
-    height: 16px;
-}
-
-.score__row.is-zeroed .bar i {
-    opacity: 0.35;
+.score__bar.is-zeroed i {
+    background: var(--color-surface-4);
 }
 
 .score__sum {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    line-height: 18px;
+    font-size: 13px;
     color: var(--color-fg-48);
     font-variant-numeric: tabular-nums;
 }
@@ -1333,18 +1380,16 @@ p {
     color: var(--color-fg);
 }
 
-.score__row.is-zeroed .score__sum b {
-    color: var(--color-accent-text);
+.score__sum b.is-hot {
+    color: var(--color-mark-text);
 }
 
-.score__legend {
+.prose .panel .score__legend {
     display: flex;
     flex-wrap: wrap;
     gap: 4px 18px;
-    margin: 12px 0 0;
-    padding: 0;
-    list-style: none;
-    font-size: 12px;
+    margin-top: 20px;
+    font-size: 12.5px;
     color: var(--color-fg-48);
 }
 
@@ -1358,58 +1403,117 @@ p {
     content: "";
     width: 10px;
     height: 10px;
-    border-radius: 2px;
     background: var(--swatch);
 }
 
+/* Answers with their reward and a bar that leaves the centre line to either side. */
+.push {
+    font-variant-numeric: tabular-nums;
+}
+
+.push__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 52px 250px;
+    align-items: center;
+    gap: 2px 20px;
+    min-height: 36px;
+}
+
+.push__head {
+    min-height: 28px;
+    color: var(--color-fg-48);
+}
+
+.push__what {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 8px;
+    padding: 6px 0;
+}
+
+.push__reward {
+    text-align: right;
+}
+
+.push__row:not(.push__head) .push__reward {
+    color: var(--color-fg);
+}
+
+.push__ends {
+    display: flex;
+    justify-content: space-between;
+}
+
+.push__axis {
+    position: relative;
+    align-self: stretch;
+}
+
+.push__axis::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    border-left: 1px solid var(--color-surface-4);
+}
+
+.push__axis i,
+.push__axis b {
+    position: absolute;
+    top: 50%;
+    height: 20px;
+    margin-top: -10px;
+}
+
+.push__axis b {
+    font-weight: 400;
+    color: var(--color-fg);
+}
+
+.push__axis .is-up {
+    left: 50%;
+    background: var(--color-accent);
+}
+
+.push__axis .is-down {
+    right: 50%;
+    background: var(--color-surface-4);
+}
+
 @media (max-width: 640px) {
-    .flow__steps {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 26px;
+    .cmp {
+        grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1fr);
     }
 
-    .flow__step + .flow__step::before {
-        content: "↓";
-        top: -24px;
-        left: 50%;
-        transform: translateX(-50%);
+    .cmp > * {
+        padding: 12px 10px;
     }
 
-    .branch {
+    .split {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    .handoff__row,
-    .score__row {
-        grid-template-columns: minmax(0, 1fr);
+    .push__row {
+        grid-template-columns: 48px minmax(0, 1fr);
+        padding-bottom: 6px;
     }
 
-    .trace__grid {
-        grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1fr);
-    }
-
-    .bars li {
-        grid-template-columns: 22px minmax(0, 1fr);
-    }
-
-    .bars__meter {
-        grid-column: 2;
-    }
-
-    .bars--adv li {
-        grid-template-columns: minmax(0, 1fr) 48px;
-    }
-
-    .bars--adv .bars__what {
+    .push__what {
         grid-column: 1 / -1;
+        padding-bottom: 0;
     }
 
-    .bars--adv .bars__meter {
-        grid-column: 1;
-    }
-
-    .bars--adv .bars__head span:nth-child(2) {
+    .push__head .push__what {
         display: none;
+    }
+
+    .push__axis {
+        min-height: 24px;
+    }
+
+    .push__reward {
+        text-align: left;
     }
 }
 
@@ -1590,8 +1694,7 @@ p {
 }
 
 .xp__date {
-    font-family: var(--font-mono);
-    font-size: 13px;
+    font-size: 14px;
     color: var(--color-fg-48);
     white-space: nowrap;
 }
@@ -1621,7 +1724,6 @@ p {
     place-items: center;
     width: 30px;
     height: 30px;
-    border-radius: 6px;
     color: var(--color-fg-48);
     transition: color 0.15s;
 }
@@ -1751,7 +1853,6 @@ p {
     margin: -4px;
     padding: 0;
     border: 0;
-    border-radius: 6px;
     background: none;
     color: var(--color-fg-48);
     cursor: pointer;
@@ -1789,15 +1890,13 @@ p {
 
 .post-link__date {
     flex: none;
-    font-family: var(--font-mono);
-    font-size: 13px;
+    font-size: 14px;
     color: var(--color-fg-48);
 }
 
 .draft-badge {
     margin-left: 8px;
     padding: 1px 6px;
-    border-radius: 4px;
     font-size: 11px;
     letter-spacing: 0.04em;
     text-transform: uppercase;

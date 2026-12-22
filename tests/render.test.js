@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { loadPosts, parseLinks, renderMarkdown } from "../scripts/blog/render.js";
+import { loadPosts, parseEndLinks, parseLinks, renderMarkdown } from "../scripts/blog/render.js";
 
 const count = (html, re) => (html.match(re) ?? []).length;
 
@@ -28,9 +28,10 @@ test("the style guide renders KaTeX, Shiki, audio, footnotes and every chart typ
   assert.match(html, /class="footnotes"/);
   assert.equal(count(html, /class="footnote-ref"/g), 2);
 
-  for (const type of ["line", "bar", "hbar", "scatter"]) assert.match(html, new RegExp(`chart chart--${type}`), type);
+  for (const type of ["line", "bar", "hbar", "scatter", "rows"]) assert.match(html, new RegExp(`chart chart--${type}`), type);
   assert.match(html, /class="chart__err"/);
   assert.match(html, /log scale on x and y/);
+  assert.equal(count(html, /class="panel panel--dgm/g), 3, "the three example diagrams");
 
   assert.match(html, /<mark>resaltar texto<\/mark>/);
   assert.doesNotMatch(html, /comentarios que no se publican/);
@@ -145,4 +146,27 @@ test("every published post links its code", async () => {
       assert.ok(t.links.github, `${post.slug} (${lang})`);
     }
   }
+});
+
+test("the links for the end of a post are checked", () => {
+  assert.deepEqual(parseEndLinks({}), []);
+  assert.deepEqual(
+    parseEndLinks({ links: [{ label: "Try it", url: "https://x.dev/", main: true }, { label: "Deck", url: "/maps/slides/" }, { label: "Paper", soon: true }] }),
+    [{ label: "Try it", url: "https://x.dev/", main: true }, { label: "Deck", url: "/maps/slides/", main: false }, { label: "Paper", soon: true }],
+  );
+  assert.throws(() => parseEndLinks({ links: "https://x.dev" }), /must be a list/);
+  assert.throws(() => parseEndLinks({ links: [{ url: "https://x.dev" }] }), /needs a `label`/);
+  assert.throws(() => parseEndLinks({ links: [{ label: "Paper" }] }), /"Paper" needs an https/);
+  assert.throws(() => parseEndLinks({ links: [{ label: "Bad", url: "javascript:alert(1)" }] }), /"Bad" needs an https/);
+  assert.throws(() => parseEndLinks({ links: [{ label: "Paper", url: "https://x.dev", soon: true }] }), /no URL yet/);
+});
+
+test("a published post hides nothing behind a <details>", async () => {
+  for (const post of await loadPosts()) {
+    for (const [lang, t] of Object.entries(post.translations)) assert.doesNotMatch(t.html, /<details/, `${post.slug} (${lang})`);
+  }
+});
+
+test("a broken diagram fails the build and shows its source", async () => {
+  await assert.rejects(() => renderMarkdown("```diagram\nnodes:\n  a: { label: A }\n```"), /needs a cell[\s\S]*in diagram block/);
 });

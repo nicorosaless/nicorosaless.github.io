@@ -1,36 +1,55 @@
 import { useEffect, useState } from "react";
 
 const LABELS = {
-  en: { contents: "Contents", rail: "On this page" },
-  es: { contents: "Índice", rail: "En esta página" },
+  en: { contents: "Contents", rail: "On this page", soon: "Soon" },
+  es: { contents: "Índice", rail: "En esta página", soon: "Pronto" },
 };
 const labelsFor = (lang) => LABELS[lang] ?? LABELS.en;
 
 const SITES = [
-  { key: "github", label: "GitHub" },
+  { key: "github", label: "Code" },
   { key: "huggingface", label: "Hugging Face" },
 ];
 
 // The contents list and the rail only pay off with a few sections.
 export const hasToc = (toc) => (toc?.filter((h) => h.level === 2).length ?? 0) >= 2;
 
-// The post's repo and Hugging Face page, as icon links under the title.
+const sourceButtons = (links) =>
+  SITES.filter((s) => links?.[s.key]).map(({ key, label }) => (
+    <a key={key} className="btn" href={links[key]} target="_blank" rel="noreferrer">
+      <span className={`icon-mask icon-mask--${key}`} aria-hidden="true" />
+      {label}
+    </a>
+  ));
+
+// The post's repo and Hugging Face page, as buttons under the lead.
 export function PostLinks({ links }) {
-  const present = SITES.filter((s) => links?.[s.key]);
-  if (!present.length) return null;
+  const buttons = sourceButtons(links);
+  return buttons.length ? <div className="btns post-links">{buttons}</div> : null;
+}
+
+// The end of a post, in place of the site footer: what to try, the sources, then the other links.
+export function PostEnd({ links, more = [], lang }) {
+  const button = (l) =>
+    l.soon ? (
+      <span key={l.label} className="btn btn--soon">
+        {l.label} <small>{labelsFor(lang).soon}</small>
+      </span>
+    ) : (
+      <a key={l.label} className={l.main ? "btn btn--main" : "btn"} href={l.url} target="_blank" rel="noreferrer">
+        {l.label}
+      </a>
+    );
   return (
-    <p className="post-links">
-      {present.map(({ key, label }) => (
-        <a key={key} href={links[key]} target="_blank" rel="noreferrer">
-          <span className={`icon-mask icon-mask--${key}`} aria-hidden="true" />
-          {label}
-        </a>
-      ))}
-    </p>
+    <footer className="post-end btns">
+      {more.filter((l) => l.main).map(button)}
+      {sourceButtons(links)}
+      {more.filter((l) => !l.main).map(button)}
+    </footer>
   );
 }
 
-// The sections, as a plain list: no heading, only the h2s.
+// The sections, as a plain list: no heading, only the h2s. Hidden where the side rail fits.
 export function PostToc({ toc, lang }) {
   if (!hasToc(toc)) return null;
   return (
@@ -87,7 +106,7 @@ function useActiveHeading(ids) {
 }
 
 // Fixed on the left on wide screens: one dash per section, the current one lit. Hover or keyboard
-// focus opens the section names.
+// focus uncovers the section names beside the dashes, with the current one on a grey block.
 export function PostRail({ toc, lang }) {
   const show = hasToc(toc);
   const active = useActiveHeading(show ? toc.map((h) => h.id) : []);

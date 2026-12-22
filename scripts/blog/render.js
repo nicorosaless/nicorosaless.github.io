@@ -15,6 +15,7 @@ import {
 } from "@shikijs/transformers";
 import { parse as parseYaml } from "yaml";
 import { renderChart } from "./charts.js";
+import { renderDiagram } from "./diagram.js";
 
 export const POSTS_DIR = "content/posts";
 export const MEDIA_DIR = "public/posts-media";
@@ -92,7 +93,7 @@ const headingText = (inline) =>
     .trim();
 
 // `github:` and `huggingface:` in the frontmatter: the post's repo and its Hugging Face page (model,
-// dataset or Space), shown as two icon links under the title. Every other link goes in the text.
+// dataset or Space), shown as buttons under the title and again at the end of the post.
 const LINK_HOSTS = { github: "github.com", huggingface: "huggingface.co" };
 
 export function parseLinks(data) {
@@ -104,6 +105,22 @@ export function parseLinks(data) {
     links[key] = url;
   }
   return links;
+}
+
+// `links:` in the frontmatter: more buttons for the end of the post. `main: true` fills the button (the
+// thing to try); `soon: true` marks something that is not out yet, so it has no URL.
+export function parseEndLinks(data) {
+  if (data.links == null) return [];
+  if (!Array.isArray(data.links)) throw new Error("`links` must be a list of { label, url }");
+  return data.links.map((l) => {
+    if (!l?.label) throw new Error("every entry in `links` needs a `label`");
+    if (l.soon) {
+      if (l.url) throw new Error(`link "${l.label}": \`soon\` means there is no URL yet`);
+      return { label: String(l.label), soon: true };
+    }
+    if (!/^(https:\/\/|\/)/.test(l.url ?? "")) throw new Error(`link "${l.label}" needs an https:// URL or a path on this site`);
+    return { label: String(l.label), url: l.url, main: Boolean(l.main) };
+  });
 }
 
 // Obsidian-only syntax that markdown-it doesn't know. Code spans, fences and math are left untouched.
@@ -178,11 +195,12 @@ function createMarkdown(highlighter) {
 
     if (rawLang === "slides") return renderSlides(code, env?.lang);
 
-    if (rawLang === "chart") {
+    const draw = { chart: renderChart, diagram: renderDiagram }[rawLang];
+    if (draw) {
       try {
-        return renderChart(code);
+        return draw(code);
       } catch (err) {
-        throw new Error(`${err.message}\n--- in chart block:\n${code}`);
+        throw new Error(`${err.message}\n--- in ${rawLang} block:\n${code}`);
       }
     }
 
@@ -302,11 +320,13 @@ export async function loadPosts({ includeDrafts = false } = {}) {
     let html;
     let image = "";
     let links;
+    let endLinks;
     const env = { lang: r.lang };
     try {
       html = renderChecked(md, r.content, resolveLink, env);
       if (r.data.image) image = mediaUrl(String(r.data.image));
       links = parseLinks(r.data);
+      endLinks = parseEndLinks(r.data);
     } catch (err) {
       throw new Error(`${r.file}: ${err.message}`);
     }
@@ -318,6 +338,7 @@ export async function loadPosts({ includeDrafts = false } = {}) {
       draft: Boolean(r.data.draft),
       image,
       links,
+      endLinks,
       toc: env.toc,
       html,
     };
