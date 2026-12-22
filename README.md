@@ -71,8 +71,8 @@ ejemplo de cada cosa. Resumen:
 
 Bajo el título va la `description`, en tiras grises, y como mucho dos botones:
 el repo del post y su página de Hugging Face. El post acaba con esos mismos
-botones más los de `links:`, en lugar del pie de la web. Todo sale del
-frontmatter:
+botones más los de `links:` y un enlace para volver al blog, en lugar del pie
+de la web. Los botones salen del frontmatter:
 
 ```yaml
 github: "https://github.com/nicorosaless/halo/tree/scout-ft-hf"

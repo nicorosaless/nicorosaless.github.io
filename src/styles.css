@@ -325,6 +325,10 @@ a.btn:hover {
     margin-bottom: 44px;
 }
 
+.post-end .go-link {
+    margin-top: 32px;
+}
+
 .post-end {
     margin-top: 88px;
     padding-top: 32px;

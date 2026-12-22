@@ -297,7 +297,7 @@ function Post({ post }) {
       <PostToc toc={text.toc} lang={postLang(post)} />
       <PostRail toc={text.toc} lang={postLang(post)} />
       <div className="prose" ref={bodyRef} dangerouslySetInnerHTML={{ __html: text.html }} />
-      <PostEnd links={text.links} more={text.endLinks} lang={postLang(post)} />
+      <PostEnd links={text.links} more={text.endLinks} lang={postLang(post)} blogUrl={BLOG_URL} />
     </article>
   );
 }

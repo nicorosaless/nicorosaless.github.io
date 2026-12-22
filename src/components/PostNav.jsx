@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 
 const LABELS = {
-  en: { contents: "Contents", rail: "On this page", soon: "Soon" },
-  es: { contents: "Índice", rail: "En esta página", soon: "Pronto" },
+  en: { contents: "Contents", rail: "On this page", soon: "Soon", back: "Back to blog" },
+  es: { contents: "Índice", rail: "En esta página", soon: "Pronto", back: "Volver al blog" },
 };
 const labelsFor = (lang) => LABELS[lang] ?? LABELS.en;
 
@@ -28,8 +28,8 @@ export function PostLinks({ links }) {
   return buttons.length ? <div className="btns post-links">{buttons}</div> : null;
 }
 
-// The end of a post, in place of the site footer: what to try, the sources, then the other links.
-export function PostEnd({ links, more = [], lang }) {
+// The end of a post, in place of the site footer: what to try, the sources, the other links, and the way back.
+export function PostEnd({ links, more = [], lang, blogUrl }) {
   const button = (l) =>
     l.soon ? (
       <span key={l.label} className="btn btn--soon">
@@ -41,10 +41,15 @@ export function PostEnd({ links, more = [], lang }) {
       </a>
     );
   return (
-    <footer className="post-end btns">
-      {more.filter((l) => l.main).map(button)}
-      {sourceButtons(links)}
-      {more.filter((l) => !l.main).map(button)}
+    <footer className="post-end">
+      <div className="btns">
+        {more.filter((l) => l.main).map(button)}
+        {sourceButtons(links)}
+        {more.filter((l) => !l.main).map(button)}
+      </div>
+      <a className="go-link" href={blogUrl}>
+        ← {labelsFor(lang).back}
+      </a>
     </footer>
   );
 }

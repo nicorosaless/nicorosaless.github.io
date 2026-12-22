@@ -31,7 +31,8 @@ De arriba abajo, y nada más:
 6. **El texto.** Todo a la vista: nada de `<details>` ni partes opcionales. Las
    mates van en el texto, explicadas, con un ejemplo hecho con números del post.
 7. **Botones finales**, en lugar del pie de la web: lo que se puede probar
-   (`main: true`), GitHub, Hugging Face y los demás de `links:`.
+   (`main: true`), GitHub, Hugging Face y los demás de `links:`. Debajo, el
+   enlace «← Back to blog».
 
 En pantallas de 1100 px o más, el índice es una barra de rayas a la izquierda
 (una por `##` y `###`). Al pasar el ratón descubre los títulos junto a sus
