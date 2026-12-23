@@ -37,10 +37,16 @@ svg text{font-family:"Open Sans",sans-serif}
 /* 0 · portada */
 .cover .tag{font-size:30px}
 .cover .wm{left:104px;top:150px;font-size:330px;line-height:1.2}
-.cover .lead{left:120px;top:560px;width:1250px;font-size:58px;font-weight:400;letter-spacing:-.035em;line-height:1.22}
+.cover .lead{left:120px;top:560px;width:1130px;font-size:58px;font-weight:400;letter-spacing:-.035em;line-height:1.22}
 .cover .lead b{font-weight:750}
+.cover .watch{left:1330px;top:150px;width:494px;display:grid;gap:26px}
+.watch button{display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.watch .th{position:relative;display:block;height:226px;border-radius:14px;overflow:hidden;background:#222 center/cover}
+.watch .th::after{content:"";position:absolute;inset:0;margin:auto;width:104px;height:104px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8.5 5.5v13L19 12z' fill='%23fff'/%3E%3C/svg%3E") center/62px no-repeat;transition:transform .15s}
+.watch button:hover .th::after,.watch button:focus-visible .th::after{transform:scale(1.1)}
+.watch .lb{display:flex;justify-content:space-between;margin-top:10px;font-size:30px;font-weight:700;letter-spacing:-.025em}.watch .lb i{font-style:normal;font-weight:500;color:var(--g)}
 .cover .wave{left:96px;top:770px;width:1728px;height:170px}
-.cover .team{left:120px;right:120px;bottom:44px;display:flex;justify-content:space-between;font-size:32px;font-weight:650;letter-spacing:-.025em}
+.cover .team{left:120px;right:430px;bottom:44px;display:flex;justify-content:space-between;font-size:32px;font-weight:650;letter-spacing:-.025em}
 .cover .team span:last-child{color:var(--g);font-weight:500}
 
 /* 1 · problema */
@@ -151,8 +157,8 @@ svg text{font-family:"Open Sans",sans-serif}
 .thanks .lead{left:122px;top:740px;font-size:46px;color:var(--g)}
 .thanks .team{left:120px;right:120px;bottom:110px;font-size:32px;font-weight:650;letter-spacing:-.025em}
 
-#ctl{position:absolute;right:36px;bottom:26px;display:flex;gap:8px;z-index:5;opacity:.35}#ctl:hover,#ctl:focus-within{opacity:1}
-#ctl button{width:44px;height:44px;border-radius:50%;font:600 21px "Open Sans",sans-serif;background:#fff;color:#333;border:2px solid #c9ced4;cursor:pointer}
+#ctl{position:absolute;right:36px;bottom:26px;display:flex;gap:10px;align-items:center;z-index:5}#ctl b{font-size:24px;font-weight:650;color:var(--g);min-width:88px;text-align:center;font-variant-numeric:tabular-nums}.with-video #ctl b{color:#fff}
+#ctl button{width:60px;height:60px;border-radius:50%;font:600 32px/1 "Open Sans",sans-serif;background:#fff;color:#333;border:2px solid #939ba3;cursor:pointer}#ctl #nx{background:#333;color:#fff;border-color:#333}#ctl #nb{font-size:22px}#ctl button:disabled{opacity:.35;cursor:default}
 #clock{position:absolute;right:60px;top:40px;font-size:30px;font-weight:650;color:var(--g);z-index:5;font-variant-numeric:tabular-nums}
 #clock.over{color:var(--red)}
 #notes{position:absolute;left:96px;right:96px;bottom:90px;background:#fff;border:2px solid var(--line);border-radius:36px;box-shadow:0 24px 65px #182b4333;padding:28px 44px;z-index:6}#notes[hidden]{display:none}#notes b{font-size:27px;color:var(--g)}#notes p{font-size:38px;line-height:1.35;margin-top:8px}
@@ -198,6 +204,10 @@ svg text{font-family:"Open Sans",sans-serif}
 <div class="tag">Aina Hack 2026 · Equip 10</div>
 <div class="wm rise" role="img" aria-label="diuclar:"><span>diuclar</span><i></i></div>
 <p class="lead rise" style="--d:150">L’agent de veu que resol consultes i t’acompanya en els tràmits del <b>012</b>.</p>
+<div class="watch rise" style="--d:250">
+<button type="button" data-go="1"><span class="th" style="background-image:url(media/portada-video.jpg)"></span><span class="lb">Mira el vídeo <i>1:12</i></span></button>
+<button type="button" data-go="8"><span class="th" style="background-image:url(media/portada-trucades.jpg)"></span><span class="lb">Escolta les trucades <i>2:12</i></span></button>
+</div>
 <svg class="wave" id="cw" viewBox="0 0 1728 170" aria-hidden="true"></svg>
 <div class="team"><span>Hugo Juanola · Nicolas Rosales · Alex Latorre · Robert Ostrozhinskiy</span><span>12 de desembre de 2026</span></div>
 </section>
@@ -329,7 +339,7 @@ svg text{font-family:"Open Sans",sans-serif}
 
 <div id="clock" hidden></div>
 <aside id="notes" hidden><b id="nt"></b><p id="np"></p></aside>
-<div id="ctl"><button type="button" id="pv" aria-label="Anterior">‹</button><button type="button" id="nx" aria-label="Següent">›</button><button type="button" id="nb" aria-label="Notes del ponent">N</button></div>
+<div id="ctl"><button type="button" id="pv" aria-label="Anterior" title="Anterior (←)">‹</button><b id="pos"></b><button type="button" id="nx" aria-label="Següent" title="Següent (→)">›</button><button type="button" id="nb" aria-label="Notes del ponent" title="Què diem en aquesta diapositiva (N)">N</button></div>
 </main>
 <script>
 const $=q=>document.querySelector(q),stage=$("#stage"),S=[...document.querySelectorAll(".s")];
@@ -409,13 +419,14 @@ function playSlideVideo(slide){
  video.play().catch(()=>{});
 }
 function show(n,push=true){i=Math.max(0,Math.min(S.length-1,n));if(i&&!t0)t0=Date.now();S.forEach((s,k)=>{s.hidden=k!==i;s.classList.remove("on")});void S[i].offsetWidth;S[i].classList.add("on");count(S[i]);playSlideVideo(S[i]);
- const end=S.slice(0,i+1).reduce((a,s)=>a+ +s.dataset.t,0);$("#nt").textContent=+S[i].dataset.t?`${S[i].dataset.t} s · acaba a ${mm(end)} de ${mm(TOTAL)}`:"Fora del temps";$("#np").textContent=S[i].dataset.n;
+ const end=S.slice(0,i+1).reduce((a,s)=>a+ +s.dataset.t,0);$("#nt").textContent=+S[i].dataset.t?`${S[i].dataset.t} s · acaba a ${mm(end)} de ${mm(TOTAL)}`:"Fora del temps";$("#np").textContent=S[i].dataset.n;$("#pos").textContent=`${i+1} / ${S.length}`;$("#pv").disabled=!i;$("#nx").disabled=i===S.length-1;
  if(push)history.replaceState(null,"",location.pathname+location.search+"#"+(i+1));tick()}
 stage.querySelectorAll(".video-slide video").forEach(video=>{
  video.addEventListener("ended",()=>{
   if(S[i].contains(video))show(i+1);
  });
 });
+stage.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>show(+b.dataset.go));
 $("#play-demos").onclick=()=>show(S.indexOf($("#live"))+1);
 const notes=()=>$("#notes").hidden=!$("#notes").hidden;
 $("#pv").onclick=()=>show(i-1);$("#nx").onclick=()=>show(i+1);$("#nb").onclick=notes;

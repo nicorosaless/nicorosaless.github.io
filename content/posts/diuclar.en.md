@@ -15,6 +15,8 @@ To know whether it worked, we wrote 76 test calls with a simulated citizen. A ca
 
 For training, we kept the 380 calls that passed our checks out of 720 simulated calls handled by Qwen and Mistral. Training a LoRA adapter on those examples took **22 minutes on a single [NVIDIA H100](https://www.nvidia.com/en-us/data-center/h100/)**. With the adapter, Salamandra passed 67% of the test calls.
 
+The slides have two videos, both in Catalan. On the cover, press play for the [presentation video](/diuclar/slides/#2) (1:12) or the [demo calls](/diuclar/slides/#9) (2:12). The arrows in the corner, or on your keyboard, move through the rest.
+
 ```slides
 src: /diuclar/slides/
 title: Diuclar slides (in Catalan)

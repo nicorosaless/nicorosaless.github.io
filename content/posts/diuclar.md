@@ -15,6 +15,8 @@ Para saber si funcionaba escribimos 76 llamadas de prueba con un ciudadano simul
 
 Para el entrenamiento, de las 720 llamadas simuladas que atendieron Qwen y Mistral nos quedamos con las 380 que superaron las pruebas. Entrenar un adaptador LoRA con esos ejemplos nos llevó **22 minutos en una sola [NVIDIA H100](https://www.nvidia.com/en-us/data-center/h100/)**. Con el adaptador, Salamandra aprobó el 67 % de las llamadas de prueba.
 
+Las diapositivas llevan dos vídeos, los dos en catalán. En la portada, pulsa reproducir en el [vídeo de presentación](/diuclar/slides/#2) (1:12) o en las [llamadas de demostración](/diuclar/slides/#9) (2:12). El resto se pasa con las flechas de la esquina o las del teclado.
+
 ```slides
 src: /diuclar/slides/
 title: Diapositivas de Diuclar (en catalán)
