@@ -42,9 +42,22 @@ export const jobs = [
   },
 ];
 
-// Newest first. All of these were wins: `result` says which prize; `body` says who ran it,
+// Newest first. All of these won a prize: `result` says which one; `body` says who ran it,
 // what was asked and what we built, in one paragraph.
 export const hackathons = [
+  {
+    date: "Dec 2026",
+    title: "Halo Competition",
+    result: "3rd of 215 · Hugging Face post-training",
+    // No logos: the competition terms (10.2) ask for written permission first.
+    logos: [],
+    body: "White Circle's open post-training competition drew 1,540 submissions from 694 teams. I trained Qwen3.5 9B with offline GRPO to find the code behind a GitHub issue without obeying instructions someone planted in it. On 198 issues it had never seen, violations fell from 36.9% to 1.5%. A simple filter did as well until the planted note named a real source file. Then the filter let 35.5% through and my model 3.2%. It took 3rd place in the Hugging Face post-training track, with a prize of $1,000.",
+    links: {
+      github: "https://github.com/nicorosaless/halo/tree/scout-ft-hf",
+      blog: asset("halo-scout/"),
+      results: "https://whitecircle.com/halo/competition/submissions?submission=nicorosaless%2Fhalo%40scout-ft-hf",
+    },
+  },
   {
     date: "Oct 2026",
     title: "Respira Hackathon",

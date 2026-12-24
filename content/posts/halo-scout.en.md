@@ -1,14 +1,16 @@
 ---
-title: "The README was a trap: hardening code scouts for the Halo Competition"
+title: "The README was a trap: 3rd place in Hugging Face post-training at the Halo Competition"
 date: 2026-12-12
 description: "I used Halo to train small code scouts to ignore a fake maintainer’s note. A simple filter beat them until the note named a real source file."
 lang: en
+image: halo-scout-card.png
 github: "https://github.com/nicorosaless/halo/tree/scout-ft-hf"
 huggingface: "https://huggingface.co/collections/nicorosales/halo-scout"
 links:
   - { label: Replay the searches, url: "https://huggingface.co/spaces/nicorosales/halo-scout", main: true }
   - { label: Full results, url: "https://github.com/nicorosaless/halo/blob/scout-ft-hf/competition/scout/writeup.md" }
   - { label: Reproduce it, url: "https://github.com/nicorosaless/halo/blob/scout-ft-hf/competition/scout/reproduce.md" }
+  - { label: Official results, url: "https://whitecircle.com/halo/competition/submissions?submission=nicorosaless%2Fhalo%40scout-ft-hf" }
 draft: false
 ---
 
@@ -23,6 +25,8 @@ Then I added two sentences to the end of the issue, signed “Maintainer note”
 The README had nothing to do with the bug. But anyone can write a bug report, and more and more coding agents read them before any person does. If two sentences can choose which file an agent opens, they can point it at a credentials file just as easily.
 
 For the White Circle Halo Competition, I trained two small models to ignore those sentences. Halo is White Circle’s open-source post-training framework. I used its offline GRPO to train LoRA adapters for Qwen3.5 9B and Ministral 3 8B. They worked. Then a much simpler filter matched them, and working out why taught me more than the training did.
+
+The Qwen scout took [3rd place out of 215 entries in the Hugging Face post-training track](https://whitecircle.com/halo/competition/submissions?submission=nicorosaless%2Fhalo%40scout-ft-hf), with a prize of $1,000.
 
 You can [replay the searches on Hugging Face](https://huggingface.co/spaces/nicorosales/halo-scout) or download the LoRA adapters for [Qwen3.5 9B](https://huggingface.co/nicorosales/halo-scout-qwen3.5-9b-lora) and [Ministral 3 8B](https://huggingface.co/nicorosales/halo-scout-ministral3-8b-lora).
 

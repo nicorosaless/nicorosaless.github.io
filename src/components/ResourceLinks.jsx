@@ -1,12 +1,13 @@
-import { FileText } from "lucide-react";
+import { FileText, Trophy } from "lucide-react";
 
 const ICONS = {
   devpost: { label: "Devpost", className: "icon-mask icon-mask--devpost" },
   github: { label: "GitHub", className: "icon-mask icon-mask--github" },
   blog: { label: "Write-up", lucide: FileText },
+  results: { label: "Official results", lucide: Trophy },
 };
 
-// One icon per link (GitHub, Devpost, write-up), used by the hackathons and the projects.
+// One icon per link (GitHub, Devpost, write-up, official results), used by the hackathons and the projects.
 export default function ResourceLinks({ links, title }) {
   return (
     <span className="xp__links">

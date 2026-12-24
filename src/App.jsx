@@ -190,7 +190,7 @@ function HomePage() {
       </section>
 
       <section className="section">
-        <h2 className="section__title">Hackathons</h2>
+        <h2 className="section__title">Hackathons and competitions</h2>
         <Timeline items={hackathons} />
       </section>
 
